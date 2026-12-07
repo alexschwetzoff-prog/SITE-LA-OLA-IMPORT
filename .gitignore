@@ -72,3 +72,7 @@ __pycache__/
 
 # Fotos nuevas del Drive (originales del proveedor / del equipo, no se suben)
 /assets/productos/drive-nuevos/
+
+# Precios y lotes del catálogo (internos: se cargan en Supabase, no se publican)
+/supabase/precios-catalogo.sql
+/scripts/catalogo/datos/

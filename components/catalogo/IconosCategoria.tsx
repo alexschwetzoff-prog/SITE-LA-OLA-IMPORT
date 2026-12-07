@@ -82,6 +82,16 @@ function Couteau(props: Props) {
   );
 }
 
+function Joyau(props: Props) {
+  return (
+    <svg {...comun} {...props}>
+      <circle cx="16" cy="17" r="8" />
+      <path d="M12 6l2 3M20 6l-2 3M16 4v4" />
+      <circle cx="16" cy="25" r="1.5" />
+    </svg>
+  );
+}
+
 export const ICONO_CATEGORIA: Record<Categoria, (p: Props) => React.JSX.Element> = {
   'camisetas-polos': Camiseta,
   sudaderas: Sudadera,
@@ -91,6 +101,11 @@ export const ICONO_CATEGORIA: Record<Categoria, (p: Props) => React.JSX.Element>
   sombreros: Sombrero,
   couteaux: Couteau,
   'toallas-ponchos': Toalla,
+  'bracelets-pierres': Joyau,
+  bracelets: Joyau,
+  'bracelets-cuir': Joyau,
+  bangles: Joyau,
+  'boucles-oreilles': Joyau,
 };
 
 export function IconoCategoria({ categoria, ...props }: Props & { categoria: Categoria }) {

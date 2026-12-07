@@ -12,6 +12,11 @@ export const CATEGORIAS: { id: Categoria; nombre: string }[] = [
   { id: 'sombreros', nombre: 'Chapeaux' },
   { id: 'couteaux', nombre: 'Couteaux' },
   { id: 'toallas-ponchos', nombre: 'Serviettes et ponchos' },
+  { id: 'bracelets-pierres', nombre: 'Bracelets de pierres' },
+  { id: 'bracelets', nombre: 'Bracelets' },
+  { id: 'bracelets-cuir', nombre: 'Bracelets en cuir' },
+  { id: 'bangles', nombre: 'Bangles' },
+  { id: 'boucles-oreilles', nombre: 'Boucles d’oreilles' },
 ];
 
 export const ETIQUETAS: { id: Etiqueta; nombre: string }[] = [
@@ -44,6 +49,7 @@ const GRUPOS_BOUTIQUE: PestanaBoutique[] = [
   { slug: 'serviettes-ponchos', nombre: 'Serviettes et ponchos', categorias: ['toallas-ponchos'] },
   { slug: 'couteaux', nombre: 'Couteaux', categorias: ['couteaux'] },
   { slug: 'goodies', nombre: 'Goodies', categorias: ['goodies'] },
+  { slug: 'bracelets', nombre: 'Bracelets', categorias: ['bracelets-pierres', 'bracelets', 'bracelets-cuir'] },
 ];
 
 const PESTANAS_TRANSVERSALES: PestanaBoutique[] = [
