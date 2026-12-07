@@ -246,9 +246,7 @@ export const MAGNETS_PRODUCTOS: Producto[] = [
     personalizable: true,
     tipoVariante: 'diseno',
     colores: [
-      { nombre: "Motif 1", hex: '#41718E', fotoDelante: '/productos/catalogo/magnets-geckos-decoratifs/01.webp', porDefecto: true, provisional: true },
-      { nombre: "Motif 2", hex: '#93576B', fotoDelante: '/productos/catalogo/magnets-geckos-decoratifs/02.webp', provisional: true },
-      { nombre: "Motif 3", hex: '#60431E', fotoDelante: '/productos/catalogo/magnets-geckos-decoratifs/03.webp', provisional: true },
+      { nombre: "Modèles assortis", hex: '#CDA58C', fotoDelante: '/productos/catalogo/magnets-geckos-decoratifs/01.webp', porDefecto: true, provisional: true },
     ],
     orden: 1311,
     activo: true,
@@ -299,10 +297,7 @@ export const MAGNETS_PRODUCTOS: Producto[] = [
     personalizable: true,
     tipoVariante: 'diseno',
     colores: [
-      { nombre: "Motif 1", hex: '#8AAAA5', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-canette/01.webp', porDefecto: true, provisional: true },
-      { nombre: "Motif 2", hex: '#883F20', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-canette/02.webp', provisional: true },
-      { nombre: "Motif 3", hex: '#684C32', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-canette/03.webp', provisional: true },
-      { nombre: "Motif 4", hex: '#4F5041', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-canette/04.webp', provisional: true },
+      { nombre: "Modèles assortis", hex: '#97ADA5', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-canette/01.webp', porDefecto: true, provisional: true },
     ],
     orden: 1314,
     activo: true,
@@ -336,10 +331,7 @@ export const MAGNETS_PRODUCTOS: Producto[] = [
     personalizable: true,
     tipoVariante: 'diseno',
     colores: [
-      { nombre: "Motif 1", hex: '#653B20', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-gecko/01.webp', porDefecto: true, provisional: true },
-      { nombre: "Motif 2", hex: '#876459', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-gecko/02.webp', provisional: true },
-      { nombre: "Motif 3", hex: '#655027', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-gecko/03.webp', provisional: true },
-      { nombre: "Motif 4", hex: '#644925', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-gecko/04.webp', provisional: true },
+      { nombre: "Modèles assortis", hex: '#A3846D', fotoDelante: '/productos/catalogo/magnet-ouvre-bouteille-gecko/01.webp', porDefecto: true, provisional: true },
     ],
     orden: 1316,
     activo: true,
@@ -413,7 +405,7 @@ export const MAGNETS_PRODUCTOS: Producto[] = [
     personalizable: false,
     tipoVariante: 'diseno',
     colores: [
-      { nombre: "Scooter rouge", hex: '#83322E', fotoDelante: '/productos/catalogo/mini-scooter-resine/01.webp', porDefecto: true },
+      { nombre: "Scooter rouge", hex: '#8E3832', fotoDelante: '/productos/catalogo/mini-scooter-resine/01.webp', porDefecto: true },
     ],
     orden: 1320,
     activo: true,
