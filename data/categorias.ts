@@ -17,6 +17,13 @@ export const CATEGORIAS: { id: Categoria; nombre: string }[] = [
   { id: 'bracelets-cuir', nombre: 'Bracelets en cuir' },
   { id: 'bangles', nombre: 'Bangles' },
   { id: 'boucles-oreilles', nombre: 'Boucles d’oreilles' },
+  { id: 'ceramique', nombre: 'Céramique et décorations' },
+  { id: 'magnets', nombre: 'Magnets' },
+  { id: 'decoration', nombre: 'Souvenirs et décoration' },
+  { id: 'attrape-reves', nombre: 'Attrape-rêves' },
+  { id: 'eventails', nombre: 'Éventails' },
+  { id: 'cheveux', nombre: 'Bandeaux et barrettes' },
+  { id: 'parapluies', nombre: 'Parapluies' },
 ];
 
 export const ETIQUETAS: { id: Etiqueta; nombre: string }[] = [

@@ -176,6 +176,13 @@ const PREFERENCIA_COMBINA: Record<Categoria, Categoria[]> = {
   'bracelets-cuir': ['bracelets-cuir', 'bracelets', 'bangles'],
   bangles: ['bangles', 'bracelets', 'boucles-oreilles'],
   'boucles-oreilles': ['boucles-oreilles', 'bangles', 'bracelets'],
+  ceramique: ['ceramique', 'bolsas', 'goodies'],
+  magnets: ['magnets', 'bolsas', 'goodies'],
+  decoration: ['decoration', 'bolsas', 'goodies'],
+  'attrape-reves': ['attrape-reves', 'bolsas', 'goodies'],
+  eventails: ['eventails', 'bolsas', 'goodies'],
+  cheveux: ['cheveux', 'bolsas', 'goodies'],
+  parapluies: ['parapluies', 'bolsas', 'goodies'],
 };
 
 /** Tres productos relacionados: uno por categoría preferida, primero los destacados y luego el siguiente en orden. */

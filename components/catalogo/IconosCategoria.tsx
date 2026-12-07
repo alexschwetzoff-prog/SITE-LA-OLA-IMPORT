@@ -106,6 +106,13 @@ export const ICONO_CATEGORIA: Record<Categoria, (p: Props) => React.JSX.Element>
   'bracelets-cuir': Joyau,
   bangles: Joyau,
   'boucles-oreilles': Joyau,
+  ceramique: Bolsa,
+  magnets: Bolsa,
+  decoration: Bolsa,
+  'attrape-reves': Bolsa,
+  eventails: Bolsa,
+  cheveux: Bolsa,
+  parapluies: Bolsa,
 };
 
 export function IconoCategoria({ categoria, ...props }: Props & { categoria: Categoria }) {

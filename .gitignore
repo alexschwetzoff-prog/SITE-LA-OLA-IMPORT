@@ -76,3 +76,5 @@ __pycache__/
 # Precios y lotes del catálogo (internos: se cargan en Supabase, no se publican)
 /supabase/precios-catalogo.sql
 /scripts/catalogo/datos/
+/scripts/catalogo/specs/
+/docs/catalogo-la-ola/

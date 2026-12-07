@@ -26,7 +26,14 @@ export type Categoria =
   | 'bracelets'
   | 'bracelets-cuir'
   | 'bangles'
-  | 'boucles-oreilles';
+  | 'boucles-oreilles'
+  | 'ceramique'
+  | 'magnets'
+  | 'decoration'
+  | 'attrape-reves'
+  | 'eventails'
+  | 'cheveux'
+  | 'parapluies';
 export type Posicion =
   | 'corazon'
   | 'centro_pecho' // mismo tamaño que el corazón, centrado (fase 4.1)
