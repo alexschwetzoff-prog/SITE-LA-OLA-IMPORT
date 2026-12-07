@@ -5,7 +5,7 @@ import { srcDeAncho } from '@/lib/fotos';
 
 /**
  * Premier écran : les produits PERSONNALISABLES regroupés par famille (vêtements, casquettes, gourdes, couteaux, tote bags,
- * accessoires). Une famille à un seul produit mène à sa fiche ; sinon à l'onglet correspondant de /boutique. Famille
+ * accessoires). Une famille à un seul produit mène à sa fiche ; sinon à la catégorie correspondante de /catalogue. Famille
  * sans produit : carte « Bientôt » qui renvoie vers le contact (rien n'est inventé).
  */
 export default function Personnalisables() {
@@ -15,7 +15,7 @@ export default function Personnalisables() {
         const productos = PRODUCTOS_ACTIVOS.filter((p) => sePersonaliza(p) && f.garde(p));
         const phare = productos.find((p) => p.destacado) ?? productos[0];
         const fotos = phare ? fotosDe(phare) : undefined;
-        const href = productos.length === 0 ? '/contact' : productos.length === 1 ? `/catalogue/${productos[0].slug}` : `/boutique?cat=${f.onglet}`;
+        const href = productos.length === 0 ? '/contact' : productos.length === 1 ? `/catalogue/${productos[0].slug}` : `/catalogue?categoria=${f.categoria}`;
         return (
           <li key={f.id}>
             <Link href={href} className="carte-produit group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-carte ring-1 ring-marine/5">

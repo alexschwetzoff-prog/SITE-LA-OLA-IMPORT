@@ -35,8 +35,6 @@ export interface PestanaBoutique {
   categorias: Categoria[];
   /** Pestaña transversal: productos con esta etiqueta, sea cual sea su categoría. */
   etiqueta?: Etiqueta;
-  /** Pestaña transversal por personalización: true = productos personalizables, false = artículos de la boutique. */
-  personalizable?: boolean;
 }
 
 const GRUPOS_BOUTIQUE: PestanaBoutique[] = [
@@ -50,8 +48,6 @@ const GRUPOS_BOUTIQUE: PestanaBoutique[] = [
 
 const PESTANAS_TRANSVERSALES: PestanaBoutique[] = [
   { slug: 'enfants', nombre: 'Enfants', categorias: [], etiqueta: 'enfant' },
-  { slug: 'personnalisables', nombre: 'Personnalisables', categorias: [], personalizable: true },
-  { slug: 'articles-boutique', nombre: 'Articles boutique', categorias: [], personalizable: false },
 ];
 
 /** Pestañas en orden: los grupos, las categorías sin grupo (automáticas) y las transversales. «Tout» lo añade la página. */

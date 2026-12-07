@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import BandeauFinal from '@/components/accueil/BandeauFinal';
 import CarteMembre from '@/components/accueil/CarteMembre';
-import PhotoAFournir from '@/components/ui/PhotoAFournir';
+import PhotoAtelier from '@/components/ui/PhotoAtelier';
 import { Seccion } from '@/components/ui/Seccion';
 import { EQUIPE } from '@/data/equipe';
 import { SITE } from '@/lib/site';
@@ -42,7 +42,7 @@ export default function QuiSommesNous() {
 
       <Seccion id="showroom" etiqueta="Le showroom" titulo="Venez voir et toucher les produits" fond="perle">
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-center">
-          <PhotoAFournir sujet="Le showroom de Monteux" dimensions="1600 × 1000" ratio="16 / 10" />
+          <PhotoAtelier nom="showroom" largeur={800} hauteur={547} ratio="16 / 10" grande={false} alt="Étagères du showroom : planches, sous-verres et souvenirs personnalisés, stylos et porte-clés en bois gravés." />
           <div className="space-y-2 text-lg text-marine">
             <p>
               <a href={d.mapaUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-bleu-600 underline underline-offset-4 hover:text-indigo-700">

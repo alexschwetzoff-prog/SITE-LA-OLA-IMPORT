@@ -123,8 +123,12 @@ Todo lo que en esta copia sigue siendo de la empresa de la que sale la base, o e
   una vista tres cuartos izquierda. Hoy cada vista lleva su propia ola y la estela es un SVG.
 - [ ] **`public/marca/tu-logo-aqui.png`** y las fotos de 5 goodies llevan «tu logo AQUÍ» en español: rehacer en francés
   («Votre logo ici»).
-- [ ] **Fotos y vídeos reales** (marcadores `[photo à fournir]` / `[vidéo à fournir]`): equipo (800 × 1000), taller
-  (1600 × 1000), showroom, galería (6 × 1200 × 1200), B-roll DTF y UV (1920 × 1080 y 1080 × 1350, 8–12 s, < 2 Mo).
+- [x] **Fotos y vídeos reales (07/12/2026)**: taller, showroom, galería (6 fotos) y B-roll DTF/UV (3 vídeos en bucle) ya puestos
+  (`public/media/`, scripts `scripts/media/preparer-photos.py` y `preparer-videos.sh`, originales fuera del repo).
+  **Excluidos a propósito**: el vídeo largo de grabado láser (muestra el logo de la marca de la base) y la foto vertical de las
+  estanterías (lleva una botella de esa marca; solo se usa recortada por abajo). Revisar a mano que no queden otras marcas.
+- [ ] Siguen en marcador: fotos del equipo (800 × 1000, con permiso de imagen). Los vídeos y fotos enseñan logos de clientes
+  (Kilómetro CEO, Arroces Masía): confirmar con ellos o difuminar antes de publicar.
 - [ ] **Textos [à fournir]**: historia del taller, frase de cada persona del equipo (con permiso de imagen).
 - [ ] **Reglas comerciales [à confirmer]**: plazos, pedido mínimo, HT/TTC, zona y modo de entrega, recogida, pago,
   técnicas (¿bordado?), validez de presupuestos (TEXTOS en `lib/site.ts`, CGV, livraison-et-paiement).

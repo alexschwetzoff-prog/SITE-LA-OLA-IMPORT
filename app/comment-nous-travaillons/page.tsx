@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BandeauFinal from '@/components/accueil/BandeauFinal';
-import PhotoAFournir from '@/components/ui/PhotoAFournir';
+import PhotoAtelier from '@/components/ui/PhotoAtelier';
+import VideoBoucle from '@/components/ui/VideoBoucle';
 import { Seccion } from '@/components/ui/Seccion';
 import { ETAPES } from '@/data/equipe';
 import { TEXTOS } from '@/lib/site';
@@ -41,7 +42,7 @@ export default function CommentNousTravaillons() {
             <p>[Histoire de La Ola Import à fournir : date de création, le déclic, ce qui vous anime.]</p>
             <p>[Deuxième paragraphe à fournir : vos valeurs, votre façon de travailler avec les clients d’ici et d’ailleurs.]</p>
           </div>
-          <PhotoAFournir sujet="L’atelier de Monteux, vue d’ensemble" dimensions="1600 × 1000" ratio="16 / 10" />
+          <PhotoAtelier nom="atelier-vue" largeur={800} hauteur={599} ratio="16 / 10" alt="L’atelier de La Ola Import à Monteux : imprimante UV, poste de gravure laser et étagères de produits personnalisés." />
         </div>
       </Seccion>
 
@@ -64,11 +65,11 @@ export default function CommentNousTravaillons() {
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <figure>
-            <PhotoAFournir type="vidéo" sujet="Impression DTF sur textile (B-roll)" dimensions="1920 × 1080 et 1080 × 1350, 8 à 12 s, < 2 Mo" ratio="16 / 10" />
+            <VideoBoucle nom="impression-dtf" description="Impression DTF : un film transparent sort de la machine avec des logos imprimés." className="mx-auto max-w-[464px]" />
             <figcaption className="mt-2 text-sm text-ardoise">Impression DTF : transfert sur t-shirts, sweats, sacs.</figcaption>
           </figure>
           <figure>
-            <PhotoAFournir type="vidéo" sujet="Impression UV sur objet (B-roll)" dimensions="1920 × 1080 et 1080 × 1350, 8 à 12 s, < 2 Mo" ratio="16 / 10" />
+            <VideoBoucle nom="impression-uv" description="Impression UV : la tête d’impression passe sur des plaques et imprime un logo en noir et blanc." className="mx-auto max-w-[464px]" />
             <figcaption className="mt-2 text-sm text-ardoise">Impression UV : directement sur les objets.</figcaption>
           </figure>
         </div>
@@ -76,9 +77,19 @@ export default function CommentNousTravaillons() {
 
       <Seccion id="galerie" etiqueta="Galerie" titulo="L’atelier en images" fond="perle">
         <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
-          {['Les presses', 'Le showroom', 'Les encres', 'Le contrôle qualité', 'Les finitions', 'Une commande prête'].map((s) => (
-            <li key={s}>
-              <PhotoAFournir sujet={s} dimensions="1200 × 1200" ratio="1 / 1" />
+          {[
+            { nom: 'imprimantes', alt: 'Nos deux imprimantes : la DTF à gauche et l’UV à droite.', legende: 'Nos imprimantes DTF et UV', l: 800, h: 599 },
+            { nom: 'atelier-bureau', alt: 'Le poste de travail de l’atelier, avec les étagères de produits personnalisés.', legende: 'Le poste de travail', l: 800, h: 599 },
+            { nom: 'impression-uv', alt: 'Impression UV de plaques noires et blanches portant un logo.', legende: 'Impression UV en cours', l: 900, h: 675, grande: false },
+            { nom: 'eventails-magnets', alt: 'Éventails et magnets souvenirs exposés à l’atelier.', legende: 'Éventails et magnets', l: 700, h: 525, grande: false },
+            { nom: 'coffrets-stylos', alt: 'Trois stylos en bambou gravés, présentés dans des étuis illustrés.', legende: 'Stylos bambou gravés', l: 1200, h: 900, grande: false },
+            { nom: 'stylo-bambou', alt: 'Un stylo en bambou gravé posé sur son étui illustré.', legende: 'Gravure sur bambou', l: 900, h: 675, grande: false },
+          ].map((g) => (
+            <li key={g.nom}>
+              <figure>
+                <PhotoAtelier nom={g.nom} alt={g.alt} largeur={g.l} hauteur={g.h} ratio="4 / 3" grande={g.grande !== false} sizes="(min-width: 768px) 33vw, 46vw" />
+                <figcaption className="mt-1.5 text-sm text-ardoise">{g.legende}</figcaption>
+              </figure>
             </li>
           ))}
         </ul>

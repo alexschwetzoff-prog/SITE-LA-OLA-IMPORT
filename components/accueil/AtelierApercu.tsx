@@ -1,9 +1,9 @@
 import { BotonEnlace, Flecha } from '@/components/ui/Botones';
-import PhotoAFournir from '@/components/ui/PhotoAFournir';
+import VideoBoucle from '@/components/ui/VideoBoucle';
 import { Seccion } from '@/components/ui/Seccion';
 import { ETAPES } from '@/data/equipe';
 
-/** « Comment nous travaillons » en bref : les étapes et une vidéo B-roll de l'atelier (réelle, à fournir). */
+/** « Comment nous travaillons » en bref : les étapes et une vidéo B-roll réelle de la machine DTF à l'atelier. */
 export default function AtelierApercu() {
   return (
     <Seccion id="comment-nous-travaillons" etiqueta="Comment nous travaillons" titulo="Votre idée, notre atelier, votre pièce." fond="bleu">
@@ -21,7 +21,7 @@ export default function AtelierApercu() {
             </li>
           ))}
         </ol>
-        <PhotoAFournir type="vidéo" sujet="B-roll muet en boucle : la machine DTF en action à l’atelier" dimensions="1920 × 1080 et 1080 × 1350, 8 à 12 s, < 2 Mo" ratio="16 / 10" />
+        <VideoBoucle nom="atelier-dtf-accueil" description="Notre machine DTF imprime des motifs sur un film, dans l’atelier de Monteux." className="mx-auto max-w-[464px] shadow-carte" />
       </div>
       <div className="mt-8">
         <BotonEnlace href="/comment-nous-travaillons" variante="secundario">

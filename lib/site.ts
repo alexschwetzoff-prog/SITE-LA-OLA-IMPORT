@@ -47,8 +47,8 @@ export const TEXTOS = {
 } as const;
 
 export const NAV = [
-  { href: '/catalogue', etiqueta: 'Catalogue' },
-  { href: '/boutique', etiqueta: 'Boutique' },
+  { href: '/catalogue', etiqueta: 'Personnalisation' },
+  { href: '/boutique', etiqueta: 'Boutique grossiste' },
   { href: '/comment-nous-travaillons', etiqueta: 'Comment nous travaillons' },
   { href: '/qui-sommes-nous', etiqueta: 'Qui sommes-nous' },
 ] as const;

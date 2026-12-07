@@ -17,7 +17,7 @@ export default function ProduitsPhares() {
       </ul>
       <div className="mt-8">
         <BotonEnlace href="/catalogue" variante="secundario">
-          Tout le catalogue
+          Toute la personnalisation
           <Flecha />
         </BotonEnlace>
       </div>

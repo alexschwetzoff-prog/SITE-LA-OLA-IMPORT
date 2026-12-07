@@ -28,7 +28,7 @@ export default function Accroche() {
               {CTA.etiqueta}
             </BotonEnlace>
             <BotonEnlace href="/boutique" variante="secundario" tamano="grande">
-              Voir la boutique
+              Boutique grossiste
               <Flecha />
             </BotonEnlace>
           </div>
@@ -37,7 +37,7 @@ export default function Accroche() {
         <h2 className="mt-8 font-display text-2xl font-extrabold text-marine">Des produits à personnaliser avec votre logo</h2>
         <Personnalisables />
         <p className="mt-3 text-sm text-ardoise">
-          Chapeaux, serviettes de plage, ponchos et le reste du catalogue : <Link href="/boutique" className="font-semibold text-bleu-600 underline underline-offset-4 hover:text-indigo-700">voir toute la boutique</Link>.
+          Chapeaux, serviettes de plage, ponchos et autres articles prêts à revendre (sans personnalisation) : <Link href="/boutique" className="font-semibold text-bleu-600 underline underline-offset-4 hover:text-indigo-700">voir la boutique grossiste</Link>.
         </p>
 
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 pb-10 text-sm text-marine" aria-label="Nos engagements">
