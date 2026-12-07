@@ -77,6 +77,15 @@ Con el CLI, `supabase/config.toml` hace lo mismo.
 Precios de **prueba** (ficticios, solo local): `node scripts/supabase-local.mjs precios-demo`. **No hay precios reales cargados**:
 sin ellos todo sale «Prix sur demande».
 
+## Contacto y administración (07/12/2026)
+
+- `/contact` tiene un formulario (nombre, email, teléfono y empresa opcionales, mensaje, casilla de privacidad, antispam). Cada mensaje se guarda en la
+  tabla `contactos` (migración `20261207000000_contactos_y_estados_pedido.sql`; cualquiera inserta, solo el admin lee) y avisa por email al equipo,
+  que puede responder directamente al remitente.
+- `/admin` enlaza a `/admin/commandes` (pedidos con líneas, datos de facturación y cambio de estado: pendiente de pago, pagado, en preparación,
+  enviado, entregado, cancelado) y `/admin/contacts` (mensajes recibidos, marcar como tratado).
+- Dónde queda cada cosa: cuentas → `perfiles`; pedidos → `pedidos` + `lineas_pedido`; mensajes → `contactos`; opiniones → email + hoja de Google.
+
 ## Primer administrador
 
 No hay credenciales en el código. Se registra una cuenta normal por `/inscription`, se confirma el email y después:
@@ -108,8 +117,11 @@ favoritos y carrito; «Rejeter» admite un motivo opcional. Cada cambio llama a 
 
 - **Pago**: `lib/pagos/index.ts` define la interfaz `ProveedorDePagos` con un proveedor simulado; «Valider la commande» crea el
   pedido en `pendiente_pago` y lleva a `/commande/paiement-bientot`. No se cobra nada.
-- **Emails**: `lib/correo/cuenta.ts` y la notificación del pedido son stubs (registro en consola); solo los emails de
-  Supabase Auth (confirmación, contraseña) son reales.
+- **Emails** (implementados el 07/12/2026 en `lib/correo/cuenta.ts`, sobre `lib/correo/transporte.ts`): al equipo, «nueva inscripción» y «pedido nuevo»
+  y «mensaje de contacto»; al cliente, «cuenta validada», «cuenta rechazada» y «pedido recibido». Un fallo de envío no rompe la acción (se anota en el
+  log). Transporte por variables de entorno (`CORREO_TRANSPORTE`, `RESEND_API_KEY` o Gmail; ver `.env.example`); con `CORREO_TRANSPORTE=archivo`
+  cada email se guarda en `.correo-local/` (pruebas). **En producción sin transporte configurado no sale ningún email.** Buzón del equipo: `CORREO_DESTINO`
+  (por defecto `SITE.email`). Los emails de confirmación de cuenta y de contraseña los envía Supabase Auth (SMTP y plantillas propios en su panel).
 - **IVA 20 %** y **todos los precios**: por confirmar con La Ola Import.
 - **Textos legales**: la sección de CGV de pedidos en línea lleva «[PENDIENTE DE REVISIÓN LEGAL]»; confidencialité y cookies
   mencionan cuentas y cookies de sesión pero necesitan revisión jurídica.
@@ -123,8 +135,8 @@ favoritos y carrito; «Rejeter» admite un motivo opcional. Cada cambio llama a 
 
 ## Para el siguiente prompt
 
-- **Pasarela de pago** (implementar `ProveedorDePagos`: sesión de pago, webhook que pasa el pedido a `pagado`, página de retorno).
-- **Emails oficiales** (confirmación de pedido, validación/rechazo de cuenta, aviso interno), con dominio y remitente propios.
+- **Pasarela de pago** (sin elegir aún; implementar `ProveedorDePagos`: sesión de pago, webhook que pasa el pedido a `pagado`, página de retorno).
+- **Dominio y remitente propios** para los emails (SPF, DKIM, DMARC) y plantillas de Supabase Auth en francés.
 - **Facturas** (numeración, datos legales del vendedor, PDF).
 - **Envío y plazos** (zonas, gastos, recogida en Monteux) y condiciones comerciales definitivas (mínimos, plazos, pago).
 - Generar los tipos TypeScript desde el esquema (`supabase gen types`) cuando haya proyecto real.

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Contact from '@/components/accueil/Contact';
+import FormulaireContact from '@/components/contacto/FormularioContacto';
+import { Seccion } from '@/components/ui/Seccion';
 import BandeauFinal from '@/components/accueil/BandeauFinal';
 import { SITE, adresseComplete } from '@/lib/site';
 
@@ -21,6 +23,11 @@ export default function PageContact() {
         </div>
       </section>
       <Contact titre="Nos coordonnées" />
+      <Seccion id="message" etiqueta="Message" titulo="Écrivez-nous" fond="perle">
+        <div className="mt-6 max-w-2xl">
+          <FormulaireContact />
+        </div>
+      </Seccion>
       <BandeauFinal />
     </>
   );

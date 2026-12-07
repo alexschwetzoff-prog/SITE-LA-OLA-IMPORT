@@ -131,6 +131,27 @@ begin
   insert into public.lineas_carrito (carrito_id, producto_slug, variante, cantidad) select id, 'prod-x', '', 3 from public.carritos where usuario_id = a;
   perform pg_temp.espera_error('select public.crear_pedido_desde_carrito()', 'no se puede pedir por debajo del lote mínimo');
   reset role;
+
+  -- 7. contactos: cualquiera envía, solo el admin lee
+  delete from public.contactos;
+  perform pg_temp.como_anon();
+  insert into public.contactos (nombre, email, mensaje) values ('Visiteur', 'v@exemple.fr', 'Bonjour, une question');
+  perform pg_temp.espera_error('select * from public.contactos', 'un visitante no lee los mensajes de contacto');
+  perform pg_temp.espera_error($q$insert into public.contactos (nombre, email, mensaje, estado) values ('X', 'x@exemple.fr', 'hola hola', 'atendido')$q$, 'un visitante no fija el estado del mensaje');
+  perform pg_temp.espera_error($q$insert into public.contactos (nombre, email, mensaje) values ('X', 'x@exemple.fr', 'abc')$q$, 'un mensaje demasiado corto se rechaza');
+  reset role; perform pg_temp.como(a);
+  if pg_temp.cuenta('select 1 from public.contactos') <> 0 then raise exception 'FALLO: un cliente lee mensajes de contacto'; end if;
+  raise notice 'OK: un cliente no lee los mensajes de contacto';
+  reset role; perform pg_temp.como(d);
+  if pg_temp.cuenta('select 1 from public.contactos') <> 1 then raise exception 'FALLO: el admin no ve el mensaje de contacto'; end if;
+  update public.contactos set estado = 'atendido'; reset role;
+  if (select estado from public.contactos limit 1) <> 'atendido' then raise exception 'FALLO: el admin no marca el mensaje'; end if;
+  raise notice 'OK: el admin lee y marca los mensajes de contacto';
+
+  -- 8. nuevos estados de pedido
+  perform pg_temp.como(d); update public.pedidos set estado = 'en_preparacion' where id = ped; reset role;
+  if (select estado from public.pedidos where id = ped) <> 'en_preparacion' then raise exception 'FALLO: estado en_preparacion'; end if;
+  raise notice 'OK: estados de seguimiento del pedido';
   raise notice 'TODAS LAS COMPROBACIONES RLS: OK';
 end $$;
 

@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getProducto } from '@/data/catalogo';
-import { notificarPedidoRecibido } from '@/lib/correo/cuenta';
+import { avisarEquipoPedidoNuevo, notificarPedidoRecibido } from '@/lib/correo/cuenta';
 import { proveedorDePagos } from '@/lib/pagos';
 import { crearClienteServidor } from '@/lib/supabase/servidor';
 import { obtenerSesion, puedeVerPrecios } from './sesion';
@@ -149,10 +149,23 @@ export async function finalizarPedido(): Promise<ResultadoAccion> {
     const precio = /Prix ou lot/.test(error?.message ?? '');
     return { ok: false, error: vacio ? 'carrito-vacio' : precio ? 'precio' : 'servidor', mensaje: precio ? 'Une ligne n’a pas de prix ou n’atteint pas son lot minimum.' : undefined };
   }
-  const { data: pedido } = await c.supabase.from('pedidos').select('id, numero, total_ttc').eq('id', id).single();
+  const { data: pedido } = await c.supabase.from('pedidos').select('id, numero, subtotal_ht, tasa_iva, importe_iva, total_ttc').eq('id', id).single();
   if (pedido) {
     await proveedorDePagos().crearSesionPago({ id: pedido.id, numero: pedido.numero, totalTtc: Number(pedido.total_ttc), moneda: 'EUR' });
-    await notificarPedidoRecibido(c.s.email, pedido.numero);
+    const { data: lineas } = await c.supabase.from('lineas_pedido').select('producto_slug, variante, talla, cantidad, total_linea_ht').eq('pedido_id', pedido.id);
+    const datos = {
+      numero: pedido.numero,
+      lineas: (lineas ?? []).map((l) => ({ slug: l.producto_slug, variante: l.variante, talla: l.talla, cantidad: l.cantidad, totalHt: Number(l.total_linea_ht) })),
+      subtotalHt: Number(pedido.subtotal_ht),
+      tasaIva: Number(pedido.tasa_iva),
+      importeIva: Number(pedido.importe_iva),
+      totalTtc: Number(pedido.total_ttc),
+    };
+    const p = c.s.perfil;
+    await Promise.all([
+      notificarPedidoRecibido(c.s.email, p.nombre_contacto, datos),
+      avisarEquipoPedidoNuevo(datos, { razonSocial: p.razon_social, contacto: `${p.nombre_contacto} ${p.apellidos_contacto}`, email: c.s.email, telefono: p.telefono }),
+    ]);
   }
   revalidatePath('/compte/panier');
   revalidatePath('/compte/commandes');

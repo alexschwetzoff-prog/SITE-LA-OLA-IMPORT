@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import AccionesAdmin from '@/components/cuenta/AccionesAdmin';
 import { Pagina } from '@/components/ui/Pagina';
@@ -49,6 +50,10 @@ async function Cuentas() {
 export default function PaginaAdmin() {
   return (
     <Pagina titulo="Administration" intro="Comptes professionnels : validez ou rejetez les inscriptions.">
+      <nav aria-label="Administration" className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+        <Link href="/admin/commandes" className="text-bleu-600 underline underline-offset-4">Commandes</Link>
+        <Link href="/admin/contacts" className="text-bleu-600 underline underline-offset-4">Messages</Link>
+      </nav>
       <Suspense fallback={<p className="mt-8 text-ardoise">Chargement…</p>}>
         <Cuentas />
       </Suspense>

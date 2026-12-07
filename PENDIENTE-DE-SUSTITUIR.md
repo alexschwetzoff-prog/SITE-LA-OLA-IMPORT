@@ -185,7 +185,9 @@ Todo lo que en esta copia sigue siendo de la empresa de la que sale la base, o e
 - [ ] **TVA 20 %** (`configuracion.tasa_iva`): à confirmer.
 - [ ] **Projet Supabase propre à La Ola Import** (aujourd'hui pile locale Docker `supabase/local/`), SMTP et modèles d'email en français.
 - [ ] **Premier administrateur** à créer (SQL de `docs/ESPACIO-CLIENTE.md`).
-- [ ] **Paiement simulé** (`lib/pagos/`) et **emails stub** (`lib/correo/cuenta.ts`, notification de commande): à brancher.
+- [ ] **Paiement simulé** (`lib/pagos/`): à brancher (passerelle à choisir).
+- [ ] **Emails**: codés (compte, commande, contact) mais **rien ne part tant que `RESEND_API_KEY` ou Gmail n'est pas configuré** ; domaine/expéditeur et textes à relire.
+- [ ] **Formulaire de contact** (`/contact`) et pages `/admin/commandes`, `/admin/contacts` ajoutés ; migration `20261207…` à appliquer au vrai projet Supabase.
 - [ ] **Textes légaux**: bloc « Commandes en ligne des professionnels » des CGV (`[PENDIENTE DE REVISIÓN LEGAL]`), mentions de comptes/cookies de session dans confidentialité et cookies, sous-traitant Supabase à confirmer.
 - [x] **Ancien flux devis retiré** (25/11/2026): `/projet`, `/devis`, `/merci`, `/espace-client` supprimés (redirections 308). Reste à relire les textes légaux (CGV §4-§10, livraison et paiement) qui parlent encore de devis/BAT.
 - [x] `/espace-client` redirige maintenant en permanence vers `/compte`.

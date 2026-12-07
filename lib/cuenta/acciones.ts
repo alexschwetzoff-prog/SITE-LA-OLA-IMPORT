@@ -6,7 +6,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { esRobot, tiempoSuficiente, anotarEnvio, ipDe } from '@/lib/solicitud/antispam';
-import { notificarCuentaRegistrada } from '@/lib/correo/cuenta';
+import { avisarEquipoCuentaNueva } from '@/lib/correo/cuenta';
 import { crearClienteServidor } from '@/lib/supabase/servidor';
 import { urlDelSitio } from '@/lib/supabase/entorno';
 import { esquemaLogin, esquemaNuevaContrasena, esquemaOlvido, esquemaPerfil, esquemaRegistro, rutaInternaSegura } from './esquema';
@@ -64,7 +64,7 @@ export async function registrar(_previo: EstadoFormulario, fd: FormData): Promis
   if (error && !/already|registered/i.test(error.message)) {
     return { ok: false, mensaje: 'Impossible de créer le compte pour le moment. Réessayez dans un instant.', valores: valoresDe(fd) };
   }
-  await notificarCuentaRegistrada(d.email);
+  await avisarEquipoCuentaNueva({ razonSocial: d.razon_social, siret: d.siret, email: d.email, contacto: `${d.nombre_contacto} ${d.apellidos_contacto}`, telefono: d.telefono, sector: d.sector });
   // Mismo mensaje exista o no la cuenta (no revela qué emails están registrados).
   return { ok: true, mensaje: 'confirmation' };
 }
