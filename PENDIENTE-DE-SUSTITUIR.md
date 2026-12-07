@@ -197,3 +197,4 @@ Todo lo que en esta copia sigue siendo de la empresa de la que sale la base, o e
 - [x] `/espace-client` redirige maintenant en permanence vers `/compte`.
 - [ ] **Lots minimum**: à décider plus tard (Alex).
 - [ ] **Types TypeScript** de la base: à générer (`supabase gen types`) avec le projet réel.
+- [x] **Animación de Surfi (07/12/2026)**: ahora surfea por encima de la prenda en serpentín (4 filas, se da la vuelta en cada borde) y revela el color nuevo franja a franja, en fichas y en el estudio (`lib/surfi.ts`). Pedido por Alex, con el visto bueno de Fionn (zona de Fionn).

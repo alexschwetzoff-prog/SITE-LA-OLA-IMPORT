@@ -212,8 +212,9 @@ h3 {
   contain: layout paint;
 }
 
-/* Le voyageur suit le trajet (offset-path posé par lib/surfi.ts) ; offset-rotate: auto le fait pivoter dans chaque
-   virage, pieds vers le bord du cadre. Plus petit en mobile (20 % de la largeur de la photo, 52 à 116 px). */
+/* Le voyageur suit le trajet en serpentin (offset-path posé par lib/surfi.ts) sans pivoter (offset-rotate: 0deg : il
+   reste debout) ; c'est `.surfi-sens` qui le retourne en miroir à chaque demi-tour (variable --sens : 1 ou -1).
+   Plus petit en mobile (20 % de la largeur de la photo, 52 à 116 px). */
 .surfi-voyageur {
   position: absolute;
   left: 0;
@@ -221,9 +222,15 @@ h3 {
   width: clamp(52px, 20%, 116px);
   aspect-ratio: 1 / 1;
   offset-anchor: 50% 90%;
-  offset-rotate: auto;
+  offset-rotate: 0deg;
   opacity: 0;
   will-change: offset-distance, opacity;
+}
+
+.surfi-sens {
+  position: absolute;
+  inset: 0;
+  scale: var(--sens, 1) 1;
 }
 
 /* La vague sous la planche : bande ondulante qui défile vers l'arrière (transform seulement), fondue aux deux bouts. */

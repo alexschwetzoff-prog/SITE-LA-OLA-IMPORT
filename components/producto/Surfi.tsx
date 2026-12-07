@@ -4,10 +4,10 @@ import { forwardRef, useImperativeHandle, useRef, type ForwardedRef } from 'reac
 import type { ElementosSurfi } from '@/lib/surfi';
 
 // Surfi, la mascotte de La Ola Import, sur sa vague. Monté seulement pendant une révélation de couleur ; c'est
-// lib/surfi.ts qui l'anime autour du cadre de la photo. Décoratif : aria-hidden, aucun clic capté.
+// lib/surfi.ts qui le fait surfer en serpentin par-dessus la photo. Décoratif : aria-hidden, aucun clic capté.
 //
 // Structure : la scène (couvre la photo) → le voyageur (suit le trajet via offset-path et pivote dans les virages)
-// → la vague (SVG ondulant, sous ses pieds, plus longue derrière lui) + le cadre qui montre une des 4 vues du sprite.
+// → le miroir `surfi-sens` → la vague (SVG ondulant, sous ses pieds, plus longue derrière lui) + le cadre qui montre une des 4 vues du sprite.
 
 export interface RefsSurfi {
   readonly voyageur: HTMLDivElement | null;
@@ -38,6 +38,8 @@ function SurfiBase({ className = '' }: { className?: string }, ref: ForwardedRef
   return (
     <div aria-hidden="true" className={`surfi-scene ${className}`}>
       <div ref={voyageurRef} className="surfi-voyageur">
+        {/* Surfi et sa vague se retournent ensemble (miroir selon le sens de marche, variable --sens de lib/surfi.ts). */}
+        <div className="surfi-sens">
         {/* La vague : une bande ondulante aux couleurs du logo, crête blanche ; elle défile sous la planche. */}
         <div className="surfi-vague">
           <svg viewBox="0 0 480 60" preserveAspectRatio="none" className="surfi-vague-defile">
@@ -58,6 +60,7 @@ function SurfiBase({ className = '' }: { className?: string }, ref: ForwardedRef
         </div>
         <div className="surfi-cadre">
           <div ref={bandeRef} className="surfi-bande" />
+        </div>
         </div>
       </div>
     </div>
