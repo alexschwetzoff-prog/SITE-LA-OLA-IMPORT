@@ -135,6 +135,10 @@ favoritos y carrito; «Rejeter» admite un motivo opcional. Cada cambio llama a 
 
 ## Para el siguiente prompt
 
+- **RECORDAR A ALEX AL FINAL (petición suya, 07/12/2026): crear una herramienta interna tipo CRM**, aparte de la web, con todos los contactos y
+  leads (calientes y fríos), seguimiento, etc. Se hará cuando la web esté casi acabada. Base de datos ya existente: `perfiles`, `contactos`,
+  `pedidos`. Al cerrar cualquier sesión de trabajo grande, recordárselo.
+
 - **Pasarela de pago** (sin elegir aún; implementar `ProveedorDePagos`: sesión de pago, webhook que pasa el pedido a `pagado`, página de retorno).
 - **Dominio y remitente propios** para los emails (SPF, DKIM, DMARC) y plantillas de Supabase Auth en francés.
 - **Facturas** (numeración, datos legales del vendedor, PDF).
