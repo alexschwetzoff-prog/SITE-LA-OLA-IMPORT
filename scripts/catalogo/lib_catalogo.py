@@ -74,3 +74,55 @@ def hex_dominante(im):
         return '#BDBDBD'
     r = sum(p[0] for p in px) // len(px); g = sum(p[1] for p in px) // len(px); b = sum(p[2] for p in px) // len(px)
     return '#%02X%02X%02X' % (r, g, b)
+
+
+# ---------------------------------------------------------------- emisión común de datos TS + fotos + precios
+import shutil
+from pathlib import Path as _P
+RAIZ = _P(__file__).resolve().parents[2]
+
+def emitir(productos, imagen_de, archivo_ts, constante, cabecera, archivo_precios, orden_inicial, tipo_variante='diseno'):
+    """productos: dict slug -> {slug, nombre, categoria, tipo, medidas, variantes:[{nombre, celda, precio, lote, provisional}]}."""
+    precios, ts, orden = [], [], orden_inicial
+    for p in productos.values():
+        carpeta = RAIZ / 'public/productos/catalogo' / p['slug']
+        if carpeta.exists(): shutil.rmtree(carpeta)
+        carpeta.mkdir(parents=True)
+        cols, cache = [], {}
+        for k, v in enumerate(p['variantes'], 1):
+            clave = id(v['celda']) if not isinstance(v['celda'], (tuple, str)) else v['celda']
+            if clave not in cache:
+                im = imagen_de(v['celda'])
+                nombre_f = f'{len(cache) + 1:02d}.webp'
+                foto_limpia(im).save(carpeta / nombre_f, 'WEBP', quality=86, method=6)
+                cache[clave] = (nombre_f, hex_dominante(im))
+            nombre_f, hx = cache[clave]
+            if v['precio'] is None: print('SIN PRECIO:', p['nombre'], '/', v['nombre'])
+            else: precios.append(dict(slug=p['slug'], variante=v['nombre'], cantidad_minima=v['lote'] or 1, precio_ht=v['precio']))
+            col = f"      {{ nombre: {json.dumps(v['nombre'], ensure_ascii=False)}, hex: '{hx}', fotoDelante: '/productos/catalogo/{p['slug']}/{nombre_f}'"
+            if k == 1: col += ', porDefecto: true'
+            if v.get('provisional'): col += ', provisional: true'
+            cols.append(col + ' },')
+        med = f"    medidas: {json.dumps(p['medidas'], ensure_ascii=False)},\n" if p.get('medidas') else ''
+        ts.append(f"""  {{
+    slug: {json.dumps(p['slug'])},
+    nombre: {json.dumps(p['nombre'], ensure_ascii=False)},
+    categoria: '{p['categoria']}',
+    tipo: {json.dumps(p['tipo'], ensure_ascii=False)},
+{med}    destacado: false,
+    etiquetas: [],
+    posiciones: [],
+    visor: 'ninguno',
+    personalizable: {'true' if p.get('personalizable') else 'false'},
+    tipoVariante: '{p.get('tipoVariante', tipo_variante)}',
+    colores: [
+""" + '\n'.join(cols) + f"""
+    ],
+    orden: {p.get('orden') or orden},
+    activo: true,
+  }},""")
+        orden += 1
+    (RAIZ / archivo_ts).write_text(cabecera + f'\nexport const {constante}: Producto[] = [\n' + '\n'.join(ts) + '\n];\n')
+    (RAIZ / 'scripts/catalogo/datos').mkdir(exist_ok=True)
+    json.dump(precios, open(RAIZ / archivo_precios, 'w'), ensure_ascii=False, indent=1)
+    print(len(productos), 'productos;', len(precios), 'precios')

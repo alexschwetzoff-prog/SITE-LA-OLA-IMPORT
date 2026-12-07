@@ -92,6 +92,7 @@ export interface Producto {
 import { DRIVE_NUEVOS_PRODUCTOS } from './drive-nuevos';
 import { OTROS_PRODUCTOS } from './otros-productos';
 import { BIJOUX_PRODUCTOS } from './bijoux';
+import { PIERRES_PRODUCTOS } from './bijoux-pierres';
 
 export { CATEGORIAS, ETIQUETAS } from './categorias';
 export { colorPorDefecto, fotoPrincipal } from '@/lib/producto';
@@ -1037,7 +1038,7 @@ const PRODUCTOS_BASE: Producto[] = [
 ];
 
 // 30 productos de la base + los modelos nuevos (atrapasueños, bolsos, sombreros, toallas), definidos en otro archivo.
-export const PRODUCTOS: Producto[] = [...PRODUCTOS_BASE, ...OTROS_PRODUCTOS, ...DRIVE_NUEVOS_PRODUCTOS, ...BIJOUX_PRODUCTOS];
+export const PRODUCTOS: Producto[] = [...PRODUCTOS_BASE, ...OTROS_PRODUCTOS, ...DRIVE_NUEVOS_PRODUCTOS, ...BIJOUX_PRODUCTOS, ...PIERRES_PRODUCTOS];
 
 export const PRODUCTOS_POR_SLUG: Record<string, Producto> = Object.fromEntries(
   PRODUCTOS.map((p) => [p.slug, p]),
