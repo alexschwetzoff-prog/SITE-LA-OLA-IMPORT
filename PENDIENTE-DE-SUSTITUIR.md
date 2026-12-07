@@ -125,8 +125,8 @@ Todo lo que en esta copia sigue siendo de la empresa de la que sale la base, o e
   («Votre logo ici»).
 - [x] **Fotos y vídeos reales (07/12/2026)**: taller, showroom, galería (6 fotos) y B-roll DTF/UV (3 vídeos en bucle) ya puestos
   (`public/media/`, scripts `scripts/media/preparer-photos.py` y `preparer-videos.sh`, originales fuera del repo).
-  **Excluidos a propósito**: el vídeo largo de grabado láser (muestra el logo de la marca de la base) y la foto vertical de las
-  estanterías (lleva una botella de esa marca; solo se usa recortada por abajo). Revisar a mano que no queden otras marcas.
+  El vídeo de grabado láser (logo de la marca propia de Alex) se usa por excepción autorizada por él (ver `CLAUDE.md`). La foto vertical de las
+  estanterías lleva una botella de esa marca y solo se usa recortada por abajo. Revisar a mano que no queden otras marcas.
 - [ ] Siguen en marcador: fotos del equipo (800 × 1000, con permiso de imagen). Los vídeos y fotos enseñan logos de clientes
   (Kilómetro CEO, Arroces Masía): confirmar con ellos o difuminar antes de publicar.
 - [ ] **Textos [à fournir]**: historia del taller, frase de cada persona del equipo (con permiso de imagen).

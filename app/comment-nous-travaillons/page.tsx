@@ -58,7 +58,7 @@ export default function CommentNousTravaillons() {
         </ol>
       </Seccion>
 
-      <Seccion id="machines" etiqueta="Nos machines en action" titulo="DTF pour le textile, UV pour les objets">
+      <Seccion id="machines" etiqueta="Nos machines en action" titulo="DTF pour le textile, UV et laser pour les objets">
         <p className="mt-3 max-w-3xl text-ardoise">
           Des vidéos courtes, muettes et en boucle, tournées dans notre atelier. Elles ne se lancent que lorsqu’elles sont à l’écran et
           s’arrêtent si vous avez demandé à réduire les animations.
@@ -71,6 +71,10 @@ export default function CommentNousTravaillons() {
           <figure>
             <VideoBoucle nom="impression-uv" description="Impression UV : la tête d’impression passe sur des plaques et imprime un logo en noir et blanc." className="mx-auto max-w-[464px]" />
             <figcaption className="mt-2 text-sm text-ardoise">Impression UV : directement sur les objets.</figcaption>
+          </figure>
+          <figure className="md:col-span-2">
+            <VideoBoucle nom="gravure-laser" ratio="16 / 9" description="Gravure laser : le logo apparaît peu à peu sur une gourde bleue." className="mx-auto max-w-3xl" />
+            <figcaption className="mt-2 text-center text-sm text-ardoise">Gravure laser : sur bois, aluminium et métal (vidéo accélérée).</figcaption>
           </figure>
         </div>
       </Seccion>
