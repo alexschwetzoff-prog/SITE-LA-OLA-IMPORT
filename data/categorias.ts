@@ -56,7 +56,9 @@ const GRUPOS_BOUTIQUE: PestanaBoutique[] = [
   { slug: 'serviettes-ponchos', nombre: 'Serviettes et ponchos', categorias: ['toallas-ponchos'] },
   { slug: 'couteaux', nombre: 'Couteaux', categorias: ['couteaux'] },
   { slug: 'goodies', nombre: 'Goodies', categorias: ['goodies'] },
-  { slug: 'bracelets', nombre: 'Bracelets', categorias: ['bracelets-pierres', 'bracelets', 'bracelets-cuir'] },
+  { slug: 'bijoux', nombre: 'Bijoux', categorias: ['bracelets-pierres', 'bracelets', 'bracelets-cuir', 'bangles', 'boucles-oreilles'] },
+  { slug: 'deco', nombre: 'Déco et souvenirs', categorias: ['ceramique', 'magnets', 'decoration'] },
+  { slug: 'accessoires', nombre: 'Accessoires', categorias: ['eventails', 'cheveux', 'parapluies', 'attrape-reves'] },
 ];
 
 const PESTANAS_TRANSVERSALES: PestanaBoutique[] = [
