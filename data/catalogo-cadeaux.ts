@@ -351,23 +351,6 @@ export const CADEAUX_PRODUCTOS: Producto[] = [
     activo: true,
   },
   {
-    slug: "stylo-clip-colore",
-    nombre: "Stylo clip coloré",
-    categoria: 'goodies',
-    tipo: "Stylo blanc à clip coloré",
-    destacado: false,
-    etiquetas: [],
-    posiciones: [],
-    visor: 'ninguno',
-    personalizable: true,
-    tipoVariante: 'color',
-    colores: [
-      { nombre: "Clip bleu et clip orange", hex: '#A2838B', fotoDelante: '/productos/catalogo/stylo-clip-colore/01.webp', porDefecto: true },
-    ],
-    orden: 1026,
-    activo: true,
-  },
-  {
     slug: "stylo-soft-touch",
     nombre: "Stylo soft touch",
     categoria: 'goodies',

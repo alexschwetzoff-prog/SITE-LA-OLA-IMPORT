@@ -4,6 +4,7 @@
 // props (`datosTarjeta`, `fotosPorColor`) y usan las ayudas puras de lib/producto.ts y lib/filtros.ts.
 
 import fotosCatalogo from '@/data/fotos-catalogo.json';
+import disenoNuevos from '@/data/diseno-nuevos.json';
 import { CATEGORIAS } from '@/data/categorias';
 import { PRODUCTOS, type Categoria, type Color, type Etiqueta, type Producto } from '@/data/catalogo';
 import type { ColocacionDiseno } from '@/lib/diseno-ejemplo';
@@ -56,6 +57,16 @@ interface EntradaIndice {
 // del diseño de ejemplo.
 const INDICE = fotosCatalogo as unknown as Record<string, Record<string, EntradaIndice>>;
 
+// Colocación del motivo « Votre logo ici » en los productos del catálogo PDF (scripts/fotos/colocar-logo-nuevos.py):
+// [marca, x, y, ancho, giro] con x, y y ancho en fracción de la foto cuadrada; '*' vale para todos los colores.
+const DISENO_NUEVOS = disenoNuevos as unknown as Record<string, Record<string, [ColocacionDiseno['marca'], number, number, number, number]>>;
+
+function colocacionNueva(slug: string, color: string): ColocacionDiseno | undefined {
+  const e = DISENO_NUEVOS[slug]?.[color] ?? DISENO_NUEVOS[slug]?.['*'];
+  if (!e) return undefined;
+  return { marca: e[0], x: e[1] * 1000, y: e[2] * 1000, ancho: e[3] * 1000, giro: e[4], lienzo: [1000, 1000] };
+}
+
 /**
  * Fotos con las que se enseña un producto en un color (decisión del equipo, 12/10/2026): la del índice, real si existe
  * foto de ese color y recoloreada si no, más la colocación del diseño de ejemplo. Si el color no está en el índice, la
@@ -63,6 +74,7 @@ const INDICE = fotosCatalogo as unknown as Record<string, Record<string, Entrada
  */
 export function fotosDe(p: Producto, color: Color = colorPorDefecto(p)): FotosProducto | undefined {
   const entrada = INDICE[p.slug]?.[color.nombre];
+  const nueva = colocacionNueva(p.slug, color.nombre);
   if (entrada) {
     return {
       delante: entrada.delante,
@@ -71,12 +83,12 @@ export function fotosDe(p: Producto, color: Color = colorPorDefecto(p)): FotosPr
       anchosDetras: entrada.detras ? entrada.anchosDetras : undefined,
       real: entrada.real ?? false,
       realDetras: entrada.detras ? (entrada.realDetras ?? false) : undefined,
-      ejemplo: entrada.ejemplo ?? null,
-      diseno: entrada.diseno,
+      ejemplo: nueva ? 'tu-logo-aqui' : (entrada.ejemplo ?? null),
+      diseno: nueva ?? entrada.diseno,
       disenoDetras: entrada.disenoDetras,
     };
   }
-  if (color.fotoDelante) return { delante: color.fotoDelante, detras: color.fotoDetras, real: true, realDetras: color.fotoDetras ? true : undefined, ejemplo: null };
+  if (color.fotoDelante) return { delante: color.fotoDelante, detras: color.fotoDetras, real: true, realDetras: color.fotoDetras ? true : undefined, ejemplo: nueva ? 'tu-logo-aqui' : null, diseno: nueva };
   const principal = fotoPrincipal(p);
   return principal ? { ...principal, real: false, ejemplo: null } : undefined;
 }

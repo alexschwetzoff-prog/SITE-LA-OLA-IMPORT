@@ -6,32 +6,6 @@ import type { Producto } from './catalogo';
 
 export const GOODIES_PRODUCTOS: Producto[] = [
   {
-    slug: "stylo-bambou-pochette-ville",
-    nombre: "Stylo bambou gravé avec pochette personnalisée",
-    categoria: 'goodies',
-    tipo: "Stylo en bambou avec pochette carton illustrée",
-    destacado: false,
-    etiquetas: [],
-    posiciones: [],
-    visor: 'ninguno',
-    personalizable: true,
-    tipoVariante: 'diseno',
-    colores: [
-      { nombre: "Avignon", hex: '#7AA2A5', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/01.webp', porDefecto: true },
-      { nombre: "Provence", hex: '#AC9563', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/02.webp' },
-      { nombre: "L’Isle-sur-la-Sorgue", hex: '#979083', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/03.webp' },
-      { nombre: "Gordes", hex: '#AF9065', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/04.webp' },
-      { nombre: "Les Baux-de-Provence", hex: '#A09482', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/05.webp' },
-      { nombre: "Cagnes-sur-Mer", hex: '#969F98', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/06.webp' },
-      { nombre: "Fontaine-de-Vaucluse", hex: '#7A967B', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/07.webp' },
-      { nombre: "Châteauneuf-du-Pape", hex: '#8D8FA1', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/08.webp' },
-      { nombre: "Mont Ventoux", hex: '#8593AD', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/09.webp' },
-      { nombre: "Pont d’Avignon", hex: '#839D8F', fotoDelante: '/productos/catalogo/stylo-bambou-pochette-ville/10.webp' },
-    ],
-    orden: 1100,
-    activo: true,
-  },
-  {
     slug: "couteau-vidur-inox-bois",
     nombre: "Couteau pliant Vidur inox et bois",
     categoria: 'couteaux',

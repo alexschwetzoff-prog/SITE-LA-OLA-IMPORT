@@ -10,7 +10,8 @@
 
 // Un seul motif aujourd'hui. Les anciens identifiants 'marca-logo' et 'marca-estrella' (logo et étoile de la marque de
 // la base) ne sont plus servis : data/fotos-catalogo.json pointe sur 'tu-logo-aqui' partout.
-export type Marca = 'tu-logo-aqui';
+// 'tu-logo-aqui-linea' : misma frase en una sola línea, para objetos alargados (bolígrafos, cuchillos, USB).
+export type Marca = 'tu-logo-aqui' | 'tu-logo-aqui-linea';
 
 export interface ColocacionDiseno {
   x: number; // centro, en px de la foto original
@@ -34,6 +35,7 @@ export interface RectFoto {
 
 const RUTAS: Record<Marca, string> = {
   'tu-logo-aqui': '/marca/tu-logo-aqui.png',
+  'tu-logo-aqui-linea': '/marca/tu-logo-aqui-linea.png',
 };
 
 const FUERZA_SOMBRA = 0.9; // cuánto sigue el diseño la luz de la tela (igual que el visor del estudio)
@@ -238,8 +240,8 @@ export async function dibujarDiseno(lienzo: HTMLCanvasElement, foto: HTMLImageEl
   }
   const media = n ? Math.max(0.03, suma / n) : 0.5;
   // Tissu foncé sous le motif (décidé par la luminosité réelle de la zone, devant et dos) : le motif passe en blanc.
-  const oscura = colocacion.marca === 'tu-logo-aqui' && media * 255 < UMBRAL_BLANCO;
-  const version: 'negro' | 'blanco' | 'marca' = colocacion.marca === 'tu-logo-aqui' ? (oscura ? 'blanco' : 'negro') : 'marca';
+  const oscura = media * 255 < UMBRAL_BLANCO;
+  const version: 'negro' | 'blanco' | 'marca' = oscura ? 'blanco' : 'negro';
   if (oscura) {
     for (let o = 0; o < p.length; o += 4) {
       p[o] = 255;
