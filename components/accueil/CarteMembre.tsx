@@ -16,7 +16,10 @@ export default function CarteMembre({ membre, detail = false }: { membre: Membre
         <h3 className="font-display text-xl font-extrabold text-marine">{membre.prenom}</h3>
         <p className="text-sm font-semibold text-violet-600">{membre.role}</p>
         {detail && <p className="mt-2 text-sm text-ardoise">{membre.specialite}</p>}
-        {detail && <p className="mt-3 text-marine italic">« {membre.phrase} »</p>}
+        {/* La phrase fétiche sous la photo : toujours visible ; tant qu'elle est un [placeholder], seulement sur la page « Qui sommes-nous ». */}
+        {(detail || !membre.phrase.startsWith('[')) && (
+          <p className="mt-3 border-l-4 border-fuchsia-500 pl-3 text-marine italic">« {membre.phrase} »</p>
+        )}
       </div>
     </article>
   );
