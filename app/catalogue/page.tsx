@@ -4,10 +4,10 @@ import Catalogo from '@/components/catalogo/Catalogo';
 import { NoLoVes } from '@/components/catalogo/NoLoVes';
 import { NotaPrecios } from '@/components/catalogo/NotaPrecios';
 import { CATEGORIAS } from '@/data/categorias';
-import { PRODUCTOS_ACTIVOS, datosTarjeta } from '@/lib/catalogo';
+import { PRODUCTOS_ACTIVOS, datosTarjeta, sePersonaliza } from '@/lib/catalogo';
 
 export const metadata: Metadata = {
-  title: 'Catalogue : personnalisation et articles à revendre',
+  title: 'Personnalisation : textiles et objets à votre logo',
   description:
     'T-shirts, polos, sweats, casquettes, sacs, gourdes et goodies à personnaliser avec votre logo : l’atelier de La Ola Import, à Monteux (Vaucluse).',
   alternates: { canonical: '/catalogue' },
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 export const ensureStatic = 'navigation';
 
 export default function PaginaCatalogo() {
-  // Tout le catalogue : chaque carte indique « Personnalisable » ou « Article boutique » (prêt à revendre, sans personnalisation).
-  const productos = PRODUCTOS_ACTIVOS;
+  // Seulement les produits qu'on personnalise ; les articles prêts à revendre sont dans la Boutique grossiste.
+  const productos = PRODUCTOS_ACTIVOS.filter(sePersonaliza);
   const conteo = Object.fromEntries(CATEGORIAS.map((c) => [c.id, productos.filter((p) => p.categoria === c.id).length])) as Record<(typeof CATEGORIAS)[number]['id'], number>;
   const categorias = CATEGORIAS.filter((c) => conteo[c.id] > 0);
   return (
@@ -32,17 +32,16 @@ export default function PaginaCatalogo() {
           </li>
           <li aria-hidden="true">›</li>
           <li aria-current="page" className="text-marine">
-            Catalogue
+            Personnalisation
           </li>
         </ol>
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-marine sm:text-5xl">Catalogue</h1>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight text-marine sm:text-5xl">Personnalisation</h1>
           <p className="mt-3 text-lg text-ardoise">
-            Tout notre catalogue au même endroit : les textiles et objets que nous personnalisons avec votre logo dans notre atelier de Monteux
-            (étiquette « Personnalisable ») et les articles prêts à revendre, sans personnalisation (étiquette « Article boutique »). Les
-            professionnels connectés voient les prix et commandent en ligne. Seulement les articles prêts à revendre ? Voir la{' '}
+            Textiles et objets que nous personnalisons avec votre logo dans notre atelier de Monteux. Choisissez un article ; les professionnels connectés
+            voient les prix et commandent en ligne. Vous cherchez des articles prêts à revendre (chapeaux, serviettes…) ? Voir la{' '}
             <Link href="/boutique" className="font-semibold text-bleu-600 underline underline-offset-4 hover:text-indigo-700">boutique grossiste</Link>.
           </p>
         </div>

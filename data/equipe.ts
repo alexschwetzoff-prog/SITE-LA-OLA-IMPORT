@@ -23,7 +23,7 @@ export const EQUIPE: Membre[] = [
   {
     prenom: 'Arthur',
     role: 'Technicien',
-    phrase: '[Phrase personnelle à fournir]',
+    phrase: 'Chaque détail compte. La précision fait la différence.',
     specialite: 'Impression DTF et UV, finitions',
     photo: '/equipo/arthur.webp',
     alt: 'Arthur, de La Ola Import',

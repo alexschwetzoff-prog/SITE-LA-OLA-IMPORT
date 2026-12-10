@@ -87,7 +87,6 @@ export default function CommentNousTravaillons() {
             { nom: 'impression-uv', alt: 'Impression UV de plaques noires et blanches portant un logo.', legende: 'Impression UV en cours', l: 900, h: 675, grande: false },
             { nom: 'eventails-magnets', alt: 'Éventails et magnets souvenirs exposés à l’atelier.', legende: 'Éventails et magnets', l: 700, h: 525, grande: false },
             { nom: 'coffrets-stylos', alt: 'Trois stylos en bambou gravés, présentés dans des étuis illustrés.', legende: 'Stylos bambou gravés', l: 1200, h: 900, grande: false },
-            { nom: 'stylo-bambou', alt: 'Un stylo en bambou gravé posé sur son étui illustré.', legende: 'Gravure sur bambou', l: 900, h: 675, grande: false },
           ].map((g) => (
             <li key={g.nom}>
               <figure>
