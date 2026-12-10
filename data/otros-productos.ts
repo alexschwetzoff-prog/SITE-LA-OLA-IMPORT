@@ -14,7 +14,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     material: "Microfibre",
     gramaje: 230,
     medidas: "70 × 140 cm",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -50,7 +49,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     material: "Microfibre",
     gramaje: 230,
     medidas: "87 × 170 cm",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -87,7 +85,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     material: "Microfibre",
     gramaje: 230,
     medidas: "100 × 180 cm",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -114,7 +111,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     material: "Microfibre",
     gramaje: 250,
     medidas: "L 60 × H 85 cm",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -135,86 +131,11 @@ export const OTROS_PRODUCTOS: Producto[] = [
     activo: true,
   },
   {
-    slug: "chapeau-cowboy-enfant-paille",
-    nombre: "Cowboy enfant en paille",
-    categoria: 'sombreros',
-    tipo: "Chapeau cowboy enfant en paille à étoile",
-    medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
-    destacado: false,
-    etiquetas: ['enfant'],
-    posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
-    visor: 'ninguno',
-    personalizable: false,
-    tipoVariante: 'color',
-    colores: [
-      { nombre: "Fuchsia clair", hex: '#EE5FA7', fotoDelante: '/productos/catalogo/chapeau-cowboy-enfant-paille/fuchsia-clair.webp', porDefecto: true },
-      { nombre: "Marron clair", hex: '#C8A46A', fotoDelante: '/productos/catalogo/chapeau-cowboy-enfant-paille/marron-clair.webp' },
-      { nombre: "Noir", hex: '#24231F', fotoDelante: '/productos/catalogo/chapeau-cowboy-enfant-paille/noir.webp' },
-      { nombre: "Turquoise clair", hex: '#3CC8DC', fotoDelante: '/productos/catalogo/chapeau-cowboy-enfant-paille/turquoise-clair.webp' },
-    ],
-    orden: 35,
-    activo: true,
-  },
-  {
-    slug: "chapeau-cowboy-sherif-enfant",
-    nombre: "Cowboy shérif enfant",
-    categoria: 'sombreros',
-    tipo: "Chapeau cowboy shérif enfant à étoile argentée",
-    medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
-    destacado: false,
-    etiquetas: ['enfant'],
-    posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
-    visor: 'ninguno',
-    personalizable: false,
-    tipoVariante: 'color',
-    colores: [
-      { nombre: "Marron", hex: '#7A5238', fotoDelante: '/productos/catalogo/chapeau-cowboy-sherif-enfant/marron.webp', porDefecto: true },
-      { nombre: "Noir", hex: '#24231F', fotoDelante: '/productos/catalogo/chapeau-cowboy-sherif-enfant/noir.webp' },
-      { nombre: "Rose", hex: '#EE8FB1', fotoDelante: '/productos/catalogo/chapeau-cowboy-sherif-enfant/rose.webp' },
-      { nombre: "Rouge", hex: '#D7263D', fotoDelante: '/productos/catalogo/chapeau-cowboy-sherif-enfant/rouge.webp' },
-    ],
-    orden: 36,
-    activo: true,
-  },
-  {
-    slug: "chapeau-cowboy-daim",
-    nombre: "Cowboy en daim",
-    categoria: 'sombreros',
-    tipo: "Chapeau cowboy effet daim, adulte et enfant",
-    medidas: "Tailles 58 et 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
-    destacado: false,
-    etiquetas: [],
-    posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
-    visor: 'ninguno',
-    personalizable: false,
-    tipoVariante: 'color',
-    colores: [
-      { nombre: "Kaki", hex: '#7D7A5E', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/kaki.webp', porDefecto: true },
-      { nombre: "Blanc cassé", hex: '#E9E6DF', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/blanc.webp', provisional: true },
-      { nombre: "Bleu", hex: '#3F6A94', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/bleu.webp', provisional: true },
-      { nombre: "Marron foncé", hex: '#4A2E22', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/marron-fonce.webp' },
-      { nombre: "Marron", hex: '#7A5238', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/marron.webp' },
-      { nombre: "Marron clair", hex: '#C8A46A', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/marron-clair.webp' },
-      { nombre: "Noir", hex: '#24231F', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/noir.webp' },
-      { nombre: "Rose clair", hex: '#F2B5C8', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/rose-clair.webp' },
-      { nombre: "Rouge", hex: '#D7263D', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/rouge.webp' },
-      { nombre: "Beige", hex: '#D9C3A0', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/beige.webp', provisional: true },
-      { nombre: "Violet", hex: '#7B3FA0', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/violet.webp' },
-      { nombre: "Bleu nuit", hex: '#1E2A44', fotoDelante: '/productos/catalogo/chapeau-cowboy-daim/bleu-nuit.webp', provisional: true },
-    ],
-    orden: 37,
-    activo: true,
-  },
-  {
     slug: "capeline-femme-t57",
     nombre: "Capeline femme Taille 57",
     categoria: 'sombreros',
     tipo: "Capeline femme",
     medidas: "Taille 57",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -239,7 +160,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Capeline crochet ajustable",
     medidas: "Tailles 57-58",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -258,7 +178,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau cloche en crochet pliable",
     medidas: "Tailles 57-58",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -277,7 +196,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Bob crochet ajustable",
     categoria: 'sombreros',
     tipo: "Bob unisexe en crochet ajustable",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -299,7 +217,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau de paille femme",
     medidas: "Taille 56",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -318,7 +235,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau de paille femme",
     medidas: "Taille 57",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -337,7 +253,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Capeline femme",
     medidas: "Taille 57",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['mujer'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -355,7 +270,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Visière sport à élastique",
     categoria: 'sombreros',
     tipo: "Visière sport avec élastique",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -374,7 +288,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Bob imprimé feuillages",
     medidas: "Taille 57-58",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -396,7 +309,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Borsalino",
     medidas: "Tailles 57-58",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -416,7 +328,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Borsalino de paille",
     medidas: "Taille 60",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -435,7 +346,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Borsalino de paille",
     medidas: "Taille 56",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -454,7 +364,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'gorras',
     tipo: "Casquette lyonnaise à élastique",
     medidas: "Taille 58",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -474,7 +383,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Casquette Mao",
     categoria: 'gorras',
     tipo: "Casquette style Mao",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -494,7 +402,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau style panama",
     medidas: "Tailles 59-60",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: [],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -514,7 +421,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau de paille enfant à ruban et cœur",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -537,7 +443,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Borsalino enfant",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -559,7 +464,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Borsalino enfant",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -577,7 +481,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Casquette jean bébé",
     categoria: 'gorras',
     tipo: "Casquette bébé en jean",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -595,7 +498,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Casquette enfant licorne et dragon",
     categoria: 'gorras',
     tipo: "Casquette enfant",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -621,7 +523,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau de paille enfant à marguerites",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -642,7 +543,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Capeline dentelle enfant",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -663,7 +563,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Capeline bicolore enfant à fleur",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -683,7 +582,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     categoria: 'sombreros',
     tipo: "Chapeau chaton enfant",
     medidas: "Taille 54",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
@@ -701,7 +599,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     nombre: "Bob bébé",
     categoria: 'sombreros',
     tipo: "Bob bébé",
-    precioDesde: null, // [PRECIO] pendiente de confirmación
     destacado: false,
     etiquetas: ['enfant'],
     posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import

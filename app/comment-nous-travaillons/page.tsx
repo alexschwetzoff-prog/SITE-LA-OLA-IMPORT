@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BandeauFinal from '@/components/accueil/BandeauFinal';
-import PhotoAFournir from '@/components/ui/PhotoAFournir';
+import PhotoAtelier from '@/components/ui/PhotoAtelier';
+import VideoBoucle from '@/components/ui/VideoBoucle';
 import { Seccion } from '@/components/ui/Seccion';
 import { ETAPES } from '@/data/equipe';
 import { TEXTOS } from '@/lib/site';
@@ -18,7 +19,7 @@ export const ensureStatic = 'navigation';
 const FAQ = [
   { q: 'Quels fichiers faut-il pour mon logo ?', r: 'Idéalement un fichier vectoriel (SVG, PDF, AI) ou un PNG de bonne qualité. Si vous n’avez qu’une photo ou un croquis, envoyez-le quand même : on regarde ensemble.' },
   { q: 'Est-ce que je vois le résultat avant l’impression ?', r: 'Oui. Vous recevez un BAT (bon à tirer) et rien n’est imprimé sans votre accord.' },
-  { q: 'Y a-t-il une quantité minimale ?', r: TEXTOS.pedidoMinimo },
+  { q: 'Y a-t-il une quantité minimale ?', r: 'Cela dépend du produit : le lot minimum figure sur la fiche, avec les prix, pour les professionnels connectés.' },
   { q: 'Quels sont les délais ?', r: TEXTOS.plazoEntrega },
   { q: 'Puis-je venir à l’atelier ?', r: 'Notre showroom est à Monteux. Horaires et modalités de visite : [à confirmer].' },
 ];
@@ -41,7 +42,7 @@ export default function CommentNousTravaillons() {
             <p>[Histoire de La Ola Import à fournir : date de création, le déclic, ce qui vous anime.]</p>
             <p>[Deuxième paragraphe à fournir : vos valeurs, votre façon de travailler avec les clients d’ici et d’ailleurs.]</p>
           </div>
-          <PhotoAFournir sujet="L’atelier de Monteux, vue d’ensemble" dimensions="1600 × 1000" ratio="16 / 10" />
+          <PhotoAtelier nom="atelier-vue" largeur={800} hauteur={599} ratio="16 / 10" alt="L’atelier de La Ola Import à Monteux : imprimante UV, poste de gravure laser et étagères de produits personnalisés." />
         </div>
       </Seccion>
 
@@ -57,28 +58,42 @@ export default function CommentNousTravaillons() {
         </ol>
       </Seccion>
 
-      <Seccion id="machines" etiqueta="Nos machines en action" titulo="DTF pour le textile, UV pour les objets">
+      <Seccion id="machines" etiqueta="Nos machines en action" titulo="DTF pour le textile, UV et laser pour les objets">
         <p className="mt-3 max-w-3xl text-ardoise">
           Des vidéos courtes, muettes et en boucle, tournées dans notre atelier. Elles ne se lancent que lorsqu’elles sont à l’écran et
           s’arrêtent si vous avez demandé à réduire les animations.
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <figure>
-            <PhotoAFournir type="vidéo" sujet="Impression DTF sur textile (B-roll)" dimensions="1920 × 1080 et 1080 × 1350, 8 à 12 s, < 2 Mo" ratio="16 / 10" />
+            <VideoBoucle nom="impression-dtf" description="Impression DTF : un film transparent sort de la machine avec des logos imprimés." className="mx-auto max-w-[464px]" />
             <figcaption className="mt-2 text-sm text-ardoise">Impression DTF : transfert sur t-shirts, sweats, sacs.</figcaption>
           </figure>
           <figure>
-            <PhotoAFournir type="vidéo" sujet="Impression UV sur objet (B-roll)" dimensions="1920 × 1080 et 1080 × 1350, 8 à 12 s, < 2 Mo" ratio="16 / 10" />
+            <VideoBoucle nom="impression-uv" description="Impression UV : la tête d’impression passe sur des plaques et imprime un logo en noir et blanc." className="mx-auto max-w-[464px]" />
             <figcaption className="mt-2 text-sm text-ardoise">Impression UV : directement sur les objets.</figcaption>
+          </figure>
+          <figure className="md:col-span-2">
+            <VideoBoucle nom="gravure-laser" ratio="16 / 9" description="Gravure laser : le logo apparaît peu à peu sur une gourde bleue." className="mx-auto max-w-3xl" />
+            <figcaption className="mt-2 text-center text-sm text-ardoise">Gravure laser : sur bois, aluminium et métal (vidéo accélérée).</figcaption>
           </figure>
         </div>
       </Seccion>
 
       <Seccion id="galerie" etiqueta="Galerie" titulo="L’atelier en images" fond="perle">
         <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
-          {['Les presses', 'Le showroom', 'Les encres', 'Le contrôle qualité', 'Les finitions', 'Une commande prête'].map((s) => (
-            <li key={s}>
-              <PhotoAFournir sujet={s} dimensions="1200 × 1200" ratio="1 / 1" />
+          {[
+            { nom: 'imprimantes', alt: 'Nos deux imprimantes : la DTF à gauche et l’UV à droite.', legende: 'Nos imprimantes DTF et UV', l: 800, h: 599 },
+            { nom: 'atelier-bureau', alt: 'Le poste de travail de l’atelier, avec les étagères de produits personnalisés.', legende: 'Le poste de travail', l: 800, h: 599 },
+            { nom: 'impression-uv', alt: 'Impression UV de plaques noires et blanches portant un logo.', legende: 'Impression UV en cours', l: 900, h: 675, grande: false },
+            { nom: 'eventails-magnets', alt: 'Éventails et magnets souvenirs exposés à l’atelier.', legende: 'Éventails et magnets', l: 700, h: 525, grande: false },
+            { nom: 'coffrets-stylos', alt: 'Trois stylos en bambou gravés, présentés dans des étuis illustrés.', legende: 'Stylos bambou gravés', l: 1200, h: 900, grande: false },
+            { nom: 'stylo-bambou', alt: 'Un stylo en bambou gravé posé sur son étui illustré.', legende: 'Gravure sur bambou', l: 900, h: 675, grande: false },
+          ].map((g) => (
+            <li key={g.nom}>
+              <figure>
+                <PhotoAtelier nom={g.nom} alt={g.alt} largeur={g.l} hauteur={g.h} ratio="4 / 3" grande={g.grande !== false} sizes="(min-width: 768px) 33vw, 46vw" />
+                <figcaption className="mt-1.5 text-sm text-ardoise">{g.legende}</figcaption>
+              </figure>
             </li>
           ))}
         </ul>

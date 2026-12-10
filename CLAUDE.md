@@ -65,6 +65,7 @@ configurador de prendas, y se ha quitado su identidad. Lee esto entero al empeza
 ## Reglas
 
 - No mencionar nunca la marca de la base ni enlazar a su web. Si aparece algo suyo, se quita y se apunta.
+  **Excepción (Alex, 07/12/2026)**: NovaPrint es marca propia de Alex y La Ola Import es la de su padre, así que tienen los derechos. El vídeo de grabado láser `public/media/gravure-laser.mp4` (muestra su logo en una gourde) **se queda**. No se escribe el nombre en textos de la web y el resto de la regla sigue igual.
 - No publicar nombres del proveedor, códigos de referencia, costes ni márgenes en nada público (web, metadatos, nombres
   de archivo). La lista de descargas del proveedor (`docs/fotos-proveedor/`) es interna y lleva su dirección en
   placeholder.

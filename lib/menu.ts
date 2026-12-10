@@ -24,21 +24,14 @@ export const MENU_CATALOGUE: ColonneMenu[] = [
       { href: '/catalogue?categoria=gorras', etiqueta: 'Casquettes' },
       { href: '/catalogue?etiquetas=mujer', etiqueta: 'Coupes femme' },
     ],
-    tout: { href: '/catalogue', etiqueta: 'Tout le catalogue' },
+    tout: { href: '/catalogue', etiqueta: 'Toute la personnalisation' },
   },
   {
     titre: 'Objets publicitaires',
     liens: [
       { href: '/catalogue?categoria=bolsas', etiqueta: 'Sacs et tote bags' },
       { href: '/catalogue?categoria=goodies', etiqueta: 'Goodies et objets' },
-    ],
-  },
-  {
-    titre: 'Plage et souvenirs',
-    liens: [
-      { href: '/catalogue?categoria=sombreros', etiqueta: 'Chapeaux' },
-      { href: '/catalogue?categoria=toallas-ponchos', etiqueta: 'Serviettes et ponchos' },
-      { href: '/professionnels/boutiques-souvenirs', etiqueta: 'Souvenirs pour boutiques' },
+      { href: '/catalogue?categoria=couteaux', etiqueta: 'Couteaux' },
     ],
   },
   {

@@ -73,6 +73,25 @@ function Toalla(props: Props) {
   );
 }
 
+function Couteau(props: Props) {
+  return (
+    <svg {...comun} {...props}>
+      <path d="M6 22l15-15c2-2 5 0 4 2l-3 6-6 4-7 4z" />
+      <path d="M8 24l-2 2" />
+    </svg>
+  );
+}
+
+function Joyau(props: Props) {
+  return (
+    <svg {...comun} {...props}>
+      <circle cx="16" cy="17" r="8" />
+      <path d="M12 6l2 3M20 6l-2 3M16 4v4" />
+      <circle cx="16" cy="25" r="1.5" />
+    </svg>
+  );
+}
+
 export const ICONO_CATEGORIA: Record<Categoria, (p: Props) => React.JSX.Element> = {
   'camisetas-polos': Camiseta,
   sudaderas: Sudadera,
@@ -80,7 +99,20 @@ export const ICONO_CATEGORIA: Record<Categoria, (p: Props) => React.JSX.Element>
   bolsas: Bolsa,
   goodies: Goodies,
   sombreros: Sombrero,
+  couteaux: Couteau,
   'toallas-ponchos': Toalla,
+  'bracelets-pierres': Joyau,
+  bracelets: Joyau,
+  'bracelets-cuir': Joyau,
+  bangles: Joyau,
+  'boucles-oreilles': Joyau,
+  ceramique: Bolsa,
+  magnets: Bolsa,
+  decoration: Bolsa,
+  'attrape-reves': Bolsa,
+  eventails: Bolsa,
+  cheveux: Bolsa,
+  parapluies: Bolsa,
 };
 
 export function IconoCategoria({ categoria, ...props }: Props & { categoria: Categoria }) {

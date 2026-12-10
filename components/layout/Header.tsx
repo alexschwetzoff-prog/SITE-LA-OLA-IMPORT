@@ -3,14 +3,15 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import BotonCesta from '@/components/presupuesto/BotonCesta';
+import BotonCesta from '@/components/cuenta/BotonCesta';
+import MenuCuenta from '@/components/cuenta/MenuCuenta';
 import { CTA, NAV, SITE, enlaceTelefono, enlaceWhatsApp } from '@/lib/site';
 import { MENU_CATALOGUE } from '@/lib/menu';
 import { IconoCerrar, IconoMenu, IconoWhatsApp } from './Iconos';
 import Logo from './Logo';
 
-// En-tête fixe (toujours blanc) : logo, Catalogue (méga-menu), Comment nous travaillons, Qui sommes-nous, Espace
-// client, panier et bouton « Demander un devis ». En mobile, un burger ouvre un tiroir plein écran avec les mêmes
+// En-tête fixe (toujours blanc) : logo, Personnalisation (méga-menu), Boutique grossiste, Comment nous travaillons, Qui sommes-nous, Espace
+// client, panier et bouton « Compte professionnel ». En mobile, un burger ouvre un tiroir plein écran avec les mêmes
 // entrées (Catalogue en accordéon). Le reste de la page devient inerte tant que le tiroir est ouvert.
 export default function Header() {
   const [tiroir, setTiroir] = useState(false);
@@ -66,7 +67,7 @@ export default function Header() {
   };
 
   const lienNav =
-    'rounded-full px-3 py-2 text-sm font-semibold text-marine/80 transition-colors hover:bg-cyan-300/15 hover:text-marine aria-[current=page]:text-cyan-700';
+    'rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-marine/80 transition-colors hover:bg-cyan-300/15 hover:text-marine aria-[current=page]:text-cyan-700';
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-marine/10 bg-[var(--bg-entete)] backdrop-blur-sm">
@@ -77,7 +78,7 @@ export default function Header() {
 
         {/* Bureau */}
         <nav aria-label="Principal" className="hidden items-center gap-0.5 lg:flex">
-          <div ref={zoneMega} className="relative">
+          <div ref={zoneMega}>
             <button
               type="button"
               aria-expanded={megaMenu}
@@ -86,7 +87,7 @@ export default function Header() {
               className={`${lienNav} inline-flex items-center gap-1`}
               aria-current={actif('/catalogue') ? 'page' : undefined}
             >
-              Catalogue
+              Personnalisation
               <svg viewBox="0 0 20 20" aria-hidden="true" className={`h-4 w-4 transition-transform ${megaMenu ? 'rotate-180' : ''}`} fill="currentColor">
                 <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
               </svg>
@@ -94,9 +95,9 @@ export default function Header() {
             <div
               id={idMega}
               hidden={!megaMenu}
-              className="absolute top-full left-1/2 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-marine/10 bg-fond p-6 shadow-carte-survol"
+              className="absolute top-full left-1/2 mt-1 w-[min(48rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-marine/10 bg-fond p-6 shadow-carte-survol"
             >
-              <div className="grid grid-cols-4 gap-6">
+              <div className="grid grid-cols-3 gap-6">
                 {MENU_CATALOGUE.map((col) => (
                   <div key={col.titre}>
                     <p className="font-display text-sm font-extrabold tracking-wide text-violet-600 uppercase">{col.titre}</p>
@@ -126,12 +127,7 @@ export default function Header() {
               {item.etiqueta}
             </Link>
           ))}
-          <a
-            href={enlaceTelefono(SITE.telefonos[0])}
-            className="ml-1 hidden rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-marine/80 hover:bg-cyan-300/15 hover:text-marine xl:inline-flex"
-          >
-            {SITE.telefonos[0]}
-          </a>
+          <MenuCuenta />
           <BotonCesta className="ml-1" />
           <Link
             href={CTA.href}
@@ -171,7 +167,7 @@ export default function Header() {
               onClick={() => setAccordeon((a) => (a === 'catalogue' ? null : 'catalogue'))}
               className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-lg font-bold text-marine hover:bg-perle"
             >
-              Catalogue
+              Personnalisation
               <svg viewBox="0 0 20 20" aria-hidden="true" className={`h-5 w-5 transition-transform ${accordeon === 'catalogue' ? 'rotate-180' : ''}`} fill="currentColor">
                 <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
               </svg>
@@ -206,6 +202,9 @@ export default function Header() {
               </Link>
             </li>
           ))}
+          <li className="pt-2">
+            <MenuCuenta enTiroir />
+          </li>
           <li className="pt-4">
             <Link href={CTA.href} className="block rounded-full bg-fuchsia-700 px-4 py-3.5 text-center text-base font-semibold text-white hover:bg-fuchsia-800">
               {CTA.etiqueta}
