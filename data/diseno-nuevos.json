@@ -122,23 +122,5 @@
    0.34,
    0
   ]
- },
- "couteau-multifonction-illustre": {
-  "*": [
-   "tu-logo-aqui-linea",
-   0.8,
-   0.41,
-   0.17,
-   8
-  ]
- },
- "couteau-bois-grave": {
-  "*": [
-   "tu-logo-aqui-linea",
-   0.34,
-   0.35,
-   0.17,
-   24
-  ]
  }
 }

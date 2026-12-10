@@ -31,8 +31,6 @@ ESPECIFICACION = {
     'sacs-caisse-cordon': {'*': [L, 0.50, 0.60, 0.34, 0]},
     # 2ª tanda: solo los objetos cuya foto tiene una zona lisa. Los demás (sacs, thermos, coffrets, carnets...) ya muestran
     # un motivo impreso de ejemplo en la foto: poner encima « votre logo ici » quedaría mal.
-    'couteau-multifonction-illustre': {'*': [LIN, 0.80, 0.41, 0.17, 8]},
-    'couteau-bois-grave': {'*': [LIN, 0.34, 0.35, 0.17, 24]},
 }
 
 def principal():
