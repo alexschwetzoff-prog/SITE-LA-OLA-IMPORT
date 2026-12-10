@@ -172,6 +172,244 @@ h3 {
   }
 }
 
+/* ------------------------------------------------------------------------------------------------------------------
+   Vie de la page (Revele, ParcoursEtapes, Techniques). Tout mouvement vit sous « no-preference » : avec « réduire les
+   animations » ou sans JS, rien ne bouge et tout reste visible.
+   ------------------------------------------------------------------------------------------------------------------ */
+
+/* Étapes : chemin en pointillé entre les pastilles (vertical en mobile, horizontal dès md) qui se remplit de la
+   couleur de la vague au fil du défilement. Sans JS : le chemin est simplement tracé, plein. */
+.parcours-li::before,
+.parcours-li::after {
+  content: '';
+  position: absolute;
+  border-radius: 99px;
+  pointer-events: none;
+  left: 1.5rem;
+  top: 3.25rem;
+  bottom: -0.25rem;
+  width: 4px;
+  margin-left: -2px;
+}
+.parcours-li::before {
+  background: color-mix(in srgb, var(--color-marine) 14%, transparent);
+}
+.parcours-li::after {
+  background-image: linear-gradient(180deg, var(--color-cyan-400), var(--color-violet-600));
+}
+.parcours-li:last-child::before,
+.parcours-li:last-child::after {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .parcours:not([data-vertical]) .parcours-li::before,
+  .parcours:not([data-vertical]) .parcours-li::after {
+    left: 3.25rem;
+    top: 1.5rem;
+    bottom: auto;
+    height: 4px;
+    width: calc(100% - 2rem);
+    margin: -2px 0 0;
+  }
+  .parcours:not([data-vertical]) .parcours-li::after {
+    background-image: linear-gradient(90deg, var(--color-cyan-400), var(--color-violet-600));
+  }
+}
+/* Une fois le JS prêt (et sans réduction de mouvement) : le tracé se remplit étape par étape. */
+.parcours[data-pret] .parcours-li::after {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 700ms var(--ease-douce);
+}
+@media (min-width: 48rem) {
+  .parcours[data-pret]:not([data-vertical]) .parcours-li::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+.parcours[data-pret] .parcours-li[data-actif='true']:has(+ .parcours-li[data-actif='true'])::after {
+  transform: scale(1);
+}
+.parcours[data-pret] .parcours-pastille {
+  background: #fff;
+  color: var(--color-marine);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--color-marine) 18%, transparent);
+  transition:
+    background-color 300ms var(--ease-douce),
+    color 300ms var(--ease-douce),
+    box-shadow 300ms var(--ease-douce);
+}
+.parcours[data-pret] .parcours-pastille[data-actif='true'] {
+  background: var(--color-marine);
+  color: #fff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-cyan-300) 45%, transparent);
+}
+.parcours-surfi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 3.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(var(--sx, 0px), var(--sy, 0px));
+}
+.parcours[data-pret] .parcours-surfi {
+  opacity: 1;
+  transition:
+    transform 800ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 300ms ease;
+}
+.parcours-carte {
+  transition:
+    transform 250ms var(--ease-douce),
+    box-shadow 250ms var(--ease-douce);
+}
+
+/* Techniques : détail déroulé au clic (balise <details>, fonctionne sans JS). */
+.tech-icone {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tech-barre {
+  transform: scaleX(0.28);
+  transform-origin: left;
+}
+.tech:is(:hover, :focus-within, :has(details[open])) .tech-barre {
+  transform: scaleX(1);
+}
+.tech summary::-webkit-details-marker {
+  display: none;
+}
+.tech details[open] > summary .tech-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition au défilement (components/ui/Revele.tsx) */
+  [data-revele='attente'][data-revele-mode='bloc'] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-revele='vu'][data-revele-mode='bloc'] {
+    transition:
+      opacity 600ms var(--ease-douce) var(--d, 0ms),
+      transform 600ms var(--ease-douce) var(--d, 0ms);
+  }
+  [data-revele='attente'][data-revele-mode='enfants'] > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  [data-revele='vu'][data-revele-mode='enfants'] > * {
+    transition:
+      opacity 560ms var(--ease-douce) calc(var(--d, 0ms) + var(--i, 0) * 80ms),
+      transform 560ms var(--ease-douce) calc(var(--d, 0ms) + var(--i, 0) * 80ms);
+  }
+  [data-revele-mode='enfants'] > :nth-child(1) { --i: 0; }
+  [data-revele-mode='enfants'] > :nth-child(2) { --i: 1; }
+  [data-revele-mode='enfants'] > :nth-child(3) { --i: 2; }
+  [data-revele-mode='enfants'] > :nth-child(4) { --i: 3; }
+  [data-revele-mode='enfants'] > :nth-child(5) { --i: 4; }
+  [data-revele-mode='enfants'] > :nth-child(6) { --i: 5; }
+  [data-revele-mode='enfants'] > :nth-child(n + 7) { --i: 6; }
+
+  /* Séparateurs en vague : la crête respire doucement, le liseré d'écume dérive. */
+  .vague-houle {
+    transform-box: view-box;
+    transform-origin: 50% 100%;
+    animation: vague-houle 9s ease-in-out infinite alternate;
+  }
+  .vague-ecume {
+    transform-box: view-box;
+    animation: vague-ecume 7s ease-in-out infinite alternate;
+  }
+  @keyframes vague-houle {
+    from { transform: scale(1.04, 1) translateX(-1.5%); }
+    to { transform: scale(1.04, 1) translateX(1.5%); }
+  }
+  @keyframes vague-ecume {
+    from { transform: scale(1.04, 1) translate(1.5%, 1px); }
+    to { transform: scale(1.04, 1) translate(-1.5%, -1px); }
+  }
+
+  /* Boutons : l'élévation répond au survol et au focus clavier ; la flèche avance. */
+  .btn-vif:hover,
+  .btn-vif:focus-visible {
+    transform: translateY(-2px);
+  }
+  .btn-vif svg:last-child {
+    transition: transform 200ms var(--ease-douce);
+  }
+  .btn-vif:hover svg:last-child,
+  .btn-vif:focus-visible svg:last-child {
+    transform: translateX(3px);
+  }
+
+  /* Cartes produit : photo qui se rapproche un peu, appui sensible au toucher. */
+  .carte-produit img {
+    transition: transform 500ms var(--ease-douce);
+  }
+  .carte-produit:hover img {
+    transform: scale(1.03);
+  }
+  .carte-produit:active {
+    transform: scale(0.985);
+  }
+
+  /* Étapes */
+  .parcours-surfi > span {
+    display: block;
+    animation: parcours-flotte 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes parcours-flotte {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-5px) rotate(4deg); }
+  }
+  .parcours-pastille[data-actif='true'] {
+    animation: parcours-pop 520ms var(--ease-douce) both;
+  }
+  @keyframes parcours-pop {
+    0% { transform: scale(0.8); }
+    60% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  .parcours-carte:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-carte-survol);
+  }
+
+  /* Techniques */
+  .tech {
+    transition:
+      transform 250ms var(--ease-douce),
+      box-shadow 250ms var(--ease-douce);
+  }
+  .tech:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-carte-survol);
+  }
+  .tech-barre {
+    transition: transform 450ms var(--ease-douce);
+  }
+  .tech-chevron {
+    transition: transform 250ms var(--ease-douce);
+  }
+  .tech details[open] .tech-detail {
+    animation: tech-detail 350ms var(--ease-douce) both;
+  }
+  @keyframes tech-detail {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+  .tech:is(:hover, :has(details[open])) .tech-icone-uv { animation: tech-tourne 6s linear infinite; }
+  .tech:is(:hover, :has(details[open])) .tech-icone-dtf { animation: tech-glisse 1.2s var(--ease-douce) infinite alternate; }
+  .tech:is(:hover, :has(details[open])) .tech-icone-flocage { animation: tech-souffle 1.4s ease-in-out infinite alternate; }
+  .tech:is(:hover, :has(details[open])) .tech-icone-gravure { animation: tech-grave 1s ease-in-out infinite alternate; }
+  @keyframes tech-tourne { to { transform: rotate(360deg); } }
+  @keyframes tech-glisse { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+  @keyframes tech-souffle { from { transform: scale(1); } to { transform: scale(1.12) translateY(-1px); } }
+  @keyframes tech-grave { from { transform: rotate(-6deg); } to { transform: rotate(5deg) translate(1px, 1px); } }
+}
+
 /* Scène du studio : un seul fond clair pour toutes les couleurs, assez froid pour lire le bord d'un t-shirt blanc. */
 .escenario-estudio {
   background-color: color-mix(in srgb, var(--color-perle) 70%, #dfe4ee);

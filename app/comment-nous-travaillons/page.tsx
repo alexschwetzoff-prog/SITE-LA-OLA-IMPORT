@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import BandeauFinal from '@/components/accueil/BandeauFinal';
+import ParcoursEtapes from '@/components/accueil/ParcoursEtapes';
 import PhotoAtelier from '@/components/ui/PhotoAtelier';
 import VideoBoucle from '@/components/ui/VideoBoucle';
 import { Seccion } from '@/components/ui/Seccion';
@@ -47,15 +48,7 @@ export default function CommentNousTravaillons() {
       </Seccion>
 
       <Seccion id="etapes" etiqueta="Les étapes" titulo="Cinq étapes, zéro mauvaise surprise" fond="perle">
-        <ol className="mt-8 grid gap-4 md:grid-cols-5">
-          {ETAPES.map((e, i) => (
-            <li key={e.titre} className="rounded-2xl bg-white p-5 shadow-carte ring-1 ring-marine/5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-marine font-display text-lg font-extrabold text-white">{i + 1}</span>
-              <h3 className="mt-3 font-display text-lg font-extrabold text-marine">{e.titre}</h3>
-              <p className="mt-1 text-sm text-ardoise">{e.texte}</p>
-            </li>
-          ))}
-        </ol>
+        <ParcoursEtapes etapes={ETAPES} />
       </Seccion>
 
       <Seccion id="machines" etiqueta="Nos machines en action" titulo="DTF pour le textile, UV et laser pour les objets">

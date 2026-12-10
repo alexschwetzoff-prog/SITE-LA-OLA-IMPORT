@@ -5,7 +5,7 @@ import Link from 'next/link';
 // « secundario » (contour violet), « claro » (contour marine, sur cartes et panneaux clairs) et « enlace ».
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,box-shadow,color,transform] duration-200 motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
+  'btn-vif inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,box-shadow,color,transform] duration-200 motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50';
 
 export const ESTILO_BOTON = {
   principal: `${base} bg-fuchsia-700 text-white shadow-md shadow-fuchsia-700/25 hover:bg-fuchsia-800`,
