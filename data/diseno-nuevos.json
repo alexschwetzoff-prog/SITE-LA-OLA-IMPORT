@@ -78,24 +78,6 @@
    42
   ]
  },
- "couteau-de-table": {
-  "*": [
-   "tu-logo-aqui-linea",
-   0.22,
-   0.62,
-   0.15,
-   25
-  ]
- },
- "couteau-vidur-inox-bois": {
-  "*": [
-   "tu-logo-aqui-linea",
-   0.2,
-   0.67,
-   0.15,
-   30
-  ]
- },
  "stylo-bambou": {
   "*": [
    "tu-logo-aqui-linea",
@@ -132,15 +114,6 @@
    0
   ]
  },
- "tote-bags-personnalisables": {
-  "*": [
-   "tu-logo-aqui",
-   0.5,
-   0.62,
-   0.3,
-   0
-  ]
- },
  "sacs-caisse-cordon": {
   "*": [
    "tu-logo-aqui",
@@ -150,13 +123,22 @@
    0
   ]
  },
- "boite-presentation-bois-corde": {
+ "couteau-multifonction-illustre": {
   "*": [
-   "tu-logo-aqui",
-   0.47,
-   0.6,
-   0.13,
-   0
+   "tu-logo-aqui-linea",
+   0.8,
+   0.41,
+   0.17,
+   8
+  ]
+ },
+ "couteau-bois-grave": {
+  "*": [
+   "tu-logo-aqui-linea",
+   0.34,
+   0.35,
+   0.17,
+   24
   ]
  }
 }

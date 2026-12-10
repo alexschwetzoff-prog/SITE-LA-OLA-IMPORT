@@ -15,7 +15,7 @@ from PIL import Image
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PUB = os.path.join(RAIZ, 'public')
 LADO_MAX = 1120   # las fotos pequeñas se amplían hasta aquí como mucho (x2)
-BLANCO_MIN = 236  # un pixel del borde con min(R,G,B) >= esto cuenta como fondo (alto: no se come el blanco del producto)
+BLANCO_MIN = 249  # fondo = casi blanco puro conectado al borde (más bajo se come el sombreado de los productos blancos)
 
 
 def fondo_blanco(bgr):

@@ -24,15 +24,15 @@ ESPECIFICACION = {
     'couteau-multifonction-noir': {'*': [LIN, 0.66, 0.58, 0.27, -33]},
     'couteau-multifonction-bois': {'*': [LIN, 0.245, 0.64, 0.17, 35]},
     'couteau-kaide': {'*': [LIN, 0.36, 0.52, 0.24, 42]},
-    'couteau-de-table': {'*': [LIN, 0.22, 0.62, 0.15, 25]},
-    'couteau-vidur-inox-bois': {'*': [LIN, 0.20, 0.67, 0.15, 30]},
     'stylo-bambou': {'*': [LIN, 0.50, 0.52, 0.22, 90]},
     'stylo-aluminium': {'*': [LIN, 0.49, 0.50, 0.20, 90]},
     'casquette-trucker-personnalisable-dtf': {'*': [L, 0.43, 0.43, 0.17, 8]},
     'gourde-isotherme-500ml': {'*': [L, 0.50, 0.58, 0.20, 0]},
-    'tote-bags-personnalisables': {'*': [L, 0.50, 0.62, 0.30, 0]},
     'sacs-caisse-cordon': {'*': [L, 0.50, 0.60, 0.34, 0]},
-    'boite-presentation-bois-corde': {'*': [L, 0.47, 0.60, 0.13, 0]},
+    # 2ª tanda: solo los objetos cuya foto tiene una zona lisa. Los demás (sacs, thermos, coffrets, carnets...) ya muestran
+    # un motivo impreso de ejemplo en la foto: poner encima « votre logo ici » quedaría mal.
+    'couteau-multifonction-illustre': {'*': [LIN, 0.80, 0.41, 0.17, 8]},
+    'couteau-bois-grave': {'*': [LIN, 0.34, 0.35, 0.17, 24]},
 }
 
 def principal():

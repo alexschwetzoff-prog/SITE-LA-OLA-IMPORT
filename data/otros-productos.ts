@@ -266,23 +266,6 @@ export const OTROS_PRODUCTOS: Producto[] = [
     activo: true,
   },
   {
-    slug: "visiere-sport-elastique",
-    nombre: "Visière sport à élastique",
-    categoria: 'sombreros',
-    tipo: "Visière sport avec élastique",
-    destacado: false,
-    etiquetas: [],
-    posiciones: [], // [ZONE DE MARQUAGE] à définir avec La Ola Import
-    visor: 'ninguno',
-    personalizable: false,
-    tipoVariante: 'color',
-    colores: [
-      { nombre: "Coloris assortis", hex: '#D6177F', fotoDelante: '/productos/catalogo/visiere-sport-elastique/assortis.webp', porDefecto: true },
-    ],
-    orden: 45,
-    activo: true,
-  },
-  {
     slug: "bob-feuillages",
     nombre: "Bob feuillages",
     categoria: 'sombreros',

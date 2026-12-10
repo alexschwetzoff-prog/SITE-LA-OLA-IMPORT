@@ -35,7 +35,7 @@ export default function ParcoursEtapes({ etapes, vertical = false }: Props) {
       const cr = el.getBoundingClientRect();
       const pr = pastilles[courant].getBoundingClientRect();
       el.style.setProperty('--sx', `${Math.round(pr.left - cr.left + pr.width / 2 - 28)}px`);
-      el.style.setProperty('--sy', `${Math.round(pr.top - cr.top - 64)}px`);
+      el.style.setProperty('--sy', `${Math.round(pr.top - cr.top - 60)}px`);
     };
 
     const appliquer = () => {
@@ -72,7 +72,7 @@ export default function ParcoursEtapes({ etapes, vertical = false }: Props) {
   }, []);
 
   return (
-    <div ref={racine} className="parcours relative mt-8 pt-14" data-vertical={vertical ? '' : undefined}>
+    <div ref={racine} className={`parcours relative ${vertical ? 'mt-0 pt-12' : 'mt-8 pt-14'}`} data-vertical={vertical ? '' : undefined}>
       <div aria-hidden="true" className="parcours-surfi">
         <span>
           <Image src="/marca/surfi/surfi-face.webp" alt="" width={56} height={61} className="h-auto w-14" />

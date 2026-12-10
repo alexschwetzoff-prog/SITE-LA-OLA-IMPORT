@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FAMILLES_PERSONNALISABLES } from '@/data/personnalisables';
 import { PRODUCTOS_ACTIVOS, fotosDe, sePersonaliza } from '@/lib/catalogo';
-import { srcDeAncho } from '@/lib/fotos';
+import FotoProducto from '@/components/producto/FotoProducto';
 
 /**
  * Premier écran : les produits PERSONNALISABLES regroupés par famille (vêtements, casquettes, gourdes, couteaux, tote bags,
@@ -19,19 +19,14 @@ export default function Personnalisables() {
         return (
           <li key={f.id}>
             <Link href={href} className="carte-produit group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-carte ring-1 ring-marine/5">
-              <span className="block aspect-square overflow-hidden bg-white">
+              <span className="relative block aspect-square overflow-hidden bg-white">
                 {fotos ? (
-                  // Photos produit hors next/image (BASE-TECNICA : pas de seconde compression).
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={srcDeAncho(fotos.delante, 800, fotos.anchos)}
-                    alt=""
-                    width={800}
-                    height={800}
-                    loading={i < 2 ? 'eager' : 'lazy'}
-                    fetchPriority={i < 2 ? 'high' : undefined}
-                    decoding="async"
+                  <FotoProducto
+                    foto={{ src: fotos.delante, anchos: fotos.anchos, diseno: fotos.diseno }}
+                    alt={`${f.nom} personnalisables`}
                     sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw"
+                    prioridad={i < 2 ? 'alta' : false}
+                    anchoMaximo={800}
                     className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 ) : (

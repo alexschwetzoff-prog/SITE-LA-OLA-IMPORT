@@ -6,25 +6,6 @@ import type { Producto } from './catalogo';
 
 export const MAGNETS_PRODUCTOS: Producto[] = [
   {
-    slug: "petit-sac-bandouliere-stickers",
-    nombre: "Petit sac en bandoulière avec stickers",
-    categoria: 'bolsas',
-    tipo: "Petit sac en paille à bandoulière, fermeture zippée, avec stickers",
-    destacado: false,
-    etiquetas: [],
-    posiciones: [],
-    visor: 'ninguno',
-    personalizable: true,
-    tipoVariante: 'diseno',
-    colores: [
-      { nombre: "Motif 1", hex: '#C67A76', fotoDelante: '/productos/catalogo/petit-sac-bandouliere-stickers/01.webp', porDefecto: true, provisional: true },
-      { nombre: "Assortiment 1", hex: '#AE8D7F', fotoDelante: '/productos/catalogo/petit-sac-bandouliere-stickers/02.webp', provisional: true },
-      { nombre: "Assortiment 2", hex: '#D38676', fotoDelante: '/productos/catalogo/petit-sac-bandouliere-stickers/03.webp', provisional: true },
-    ],
-    orden: 1329,
-    activo: true,
-  },
-  {
     slug: "petit-sac-marin-enfant",
     nombre: "Petits sacs marins enfants",
     categoria: 'bolsas',
