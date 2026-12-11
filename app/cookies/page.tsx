@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Apartado, Correo, Falta, Lista, PaginaLegal } from '@/components/legal/Legal';
+import { Apartado, Correo, Lista, PaginaLegal } from '@/components/legal/Legal';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -40,6 +40,11 @@ export default function Cookies() {
             studio, effacé à la fermeture de l’onglet.
           </li>
           <li>
+            <strong className="font-semibold">Préférence d’animation (localStorage)</strong> : si vous désactivez l’animation de
+            Surfi sur une fiche produit, ce choix est mémorisé (« laola:surfi ») pour ne pas vous le redemander. Il ne
+            contient aucune donnée personnelle.
+          </li>
+          <li>
             <strong className="font-semibold">Cookies de session (compte professionnel)</strong> : si vous vous connectez,
             des cookies techniques conservent votre connexion (jeton de session, de type « sb-…-auth-token »). Ils
             ne sont déposés qu’à la connexion ou à l’inscription, ne servent pas à vous suivre et sont effacés à la
@@ -57,7 +62,7 @@ export default function Cookies() {
         <p>
           Le site n’utilise aucun outil de mesure d’audience pour l’instant. Si nous en ajoutons un, cette page sera mise à
           jour et, s’il dépose des cookies non exemptés, votre consentement vous sera demandé au préalable, avec la
-          possibilité de refuser aussi simplement que d’accepter <Falta que="outil d’analytics à confirmer" />.
+          possibilité de refuser aussi simplement que d’accepter.
         </p>
       </Apartado>
 
