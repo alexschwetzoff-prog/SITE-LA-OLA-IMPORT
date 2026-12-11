@@ -30,7 +30,7 @@ export const SITE = {
   titular: {
     nombre: 'La Ola Impression', // raison sociale ; « La Ola Import » est le nom commercial
     nombreCorto: 'La Ola Import',
-    nif: '[SIRET]',
+    nif: '521 883 264 00017', // SIRET (SIREN 521 883 264)
     email: 'laolaimport@outlook.fr',
     direccion: '350 Chemin du Perussier, 84170 Monteux',
     directeurPublication: '[DIRECTEUR DE LA PUBLICATION]',

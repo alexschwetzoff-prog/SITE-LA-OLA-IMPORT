@@ -18,22 +18,20 @@ const traitements: [string, string, ReactNode][] = [
     'Répondre à vos demandes de devis et de contact',
     'Mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD)',
     <>
-      <Falta que="durée à confirmer" /> à compter du dernier contact, puis suppression
+      3 ans à compter du dernier contact, puis suppression
     </>,
   ],
   [
     'Gérer vos commandes, la facturation et le suivi client',
     'Exécution du contrat (art. 6.1.b) et obligations légales comptables (art. 6.1.c)',
     <>
-      Pendant la relation commerciale, puis archivage des pièces comptables pendant la durée légale <Falta que="10 ans, à confirmer" />
+      Pendant la relation commerciale, puis archivage des pièces comptables pendant la durée légale de 10 ans (article L123-22 du Code de commerce)
     </>,
   ],
   [
     'Recueillir votre avis après une commande',
     'Intérêt légitime à améliorer nos services (art. 6.1.f)',
-    <>
-      <Falta que="durée à confirmer" />
-    </>,
+    '3 ans à compter de la collecte',
   ],
   [
     'Publier votre avis, avec votre prénom si vous l’acceptez',
@@ -43,9 +41,7 @@ const traitements: [string, string, ReactNode][] = [
   [
     'Sécurité du site et prévention des abus (journaux techniques, anti-spam)',
     'Intérêt légitime à protéger le site (art. 6.1.f)',
-    <>
-      <Falta que="durée à confirmer" />
-    </>,
+    '12 mois maximum',
   ],
 ];
 
@@ -138,7 +134,7 @@ export default function Confidentialite() {
         </p>
         <Lista>
           <li>
-            Hébergement du site : <Falta que="à confirmer : Netlify, Inc. ou Vercel Inc." />
+            Hébergement du site : Vercel Inc. (États-Unis)
           </li>
           <li>
             Messagerie (réception des demandes et envoi des emails) : <Falta que="à confirmer : Google (Gmail / Google Workspace)" />

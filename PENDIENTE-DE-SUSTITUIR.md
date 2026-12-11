@@ -149,7 +149,8 @@ Todo lo que en esta copia sigue siendo de la empresa de la que sale la base, o e
   Vedène; se confirmó 84170). En `lib/site.ts`, pie, sección y página `/contact`, cabecera (escritorio ≥ 1280 px),
   mentions légales y JSON-LD LocalBusiness (`app/layout.tsx`). Los formularios envían a esta dirección por defecto
   (`CORREO_DESTINO` vacío).
-- [ ] Siguen pendientes: SIRET, forma jurídica, RCS, director de la publicación, horario, WhatsApp (¿mismo número?),
+- [x] SIRET puesto (11/12/2026): 521 883 264 00017. Textos legales completados con lo que fija la ley (hosting Vercel, 10 años de contabilidad, 40 € de indemnización, tribunal de Aviñón...): revisión legal pendiente.
+- [ ] Siguen pendientes: forma jurídica, capital, RCS, número de TVA, plazos/depósito/mínimos de las CGV, director de la publicación, horario, WhatsApp (¿mismo número?),
   redes sociales y dominio (el JSON-LD usa aún `dominio-pendiente.example` en `url`).
 
 ## 9. Otros productos: «La Ola autres produits» (serviettes, ponchos, chapeaux, casquettes)

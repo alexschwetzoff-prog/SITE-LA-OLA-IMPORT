@@ -118,10 +118,10 @@ export default function Cgv() {
           Voir aussi la page <Link href="/livraison-et-paiement">Livraison et paiement</Link>.
         </p>
         <p>
-          <strong className="font-semibold">Clients professionnels</strong> : les factures sont payables à{' '}
-          <Falta que="délai à confirmer" />. Tout retard entraîne de plein droit des pénalités au taux de{' '}
-          <Falta que="taux à confirmer, au moins trois fois le taux d’intérêt légal" /> et l’indemnité forfaitaire pour
-          frais de recouvrement prévue aux articles L441-10 et D441-5 du Code de commerce <Falta que="montant à confirmer" />.
+          <strong className="font-semibold">Clients professionnels</strong> : les factures sont payables à
+          30 jours à compter de la réception de la facture, sauf délai différent indiqué sur la facture (60 jours au plus). Tout
+          retard entraîne de plein droit des pénalités de retard au taux de trois fois le taux d’intérêt légal et l’indemnité
+          forfaitaire pour frais de recouvrement de 40 euros prévue aux articles L441-10 et D441-5 du Code de commerce.
         </p>
       </Apartado>
 
@@ -201,8 +201,8 @@ export default function Cgv() {
       <Apartado titulo="17. Droit applicable et litiges">
         <p>
           Les présentes CGV sont soumises au droit français. Pour un client particulier, le tribunal compétent est déterminé
-          selon les règles légales. Pour un client professionnel, tout litige relève du tribunal de commerce de{' '}
-          <Falta que="ville à confirmer" />, sauf règle impérative contraire.
+          selon les règles légales. Pour un client professionnel, tout litige relève du tribunal de commerce d’Avignon,
+          sauf règle impérative contraire.
         </p>
       </Apartado>
     </PaginaLegal>

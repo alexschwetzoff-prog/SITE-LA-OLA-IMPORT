@@ -63,8 +63,11 @@ export default function MentionsLegales() {
 
       <Apartado titulo="Hébergeur">
         <p>
-          Le site est hébergé par <Falta que="à confirmer : Netlify, Inc. ou Vercel Inc." />, <Falta que="adresse de l’hébergeur à confirmer" />,{' '}
-          <Falta que="téléphone ou site web de l’hébergeur à confirmer" />.
+          Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (site web :{' '}
+          <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-bleu-600 underline underline-offset-4">
+            vercel.com
+          </a>
+          ).
         </p>
       </Apartado>
 
