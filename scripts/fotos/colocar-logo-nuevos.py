@@ -33,6 +33,7 @@ ESPECIFICACION = {
     # un motivo impreso de ejemplo en la foto: poner encima « votre logo ici » quedaría mal.
     # Productos de las fichas técnicas (softshell, mug, sacoche, porte-documents, carnet, bloc-notes, sac à dos)
     'antartida': {'*': [L, 0.36, 0.33, 0.11, 0]},
+    'ulan': {'*': [L, 0.64, 0.31, 0.12, 0]},
     'nasik': {'*': [L, 0.64, 0.56, 0.20, 0]},
     'kalmar': {'*': [L, 0.50, 0.62, 0.26, 0]},
     'sona': {'*': [L, 0.50, 0.70, 0.30, 0]},

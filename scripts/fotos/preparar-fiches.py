@@ -5,7 +5,7 @@
 Entrada: assets/productos/fiches/<slug>__<color>.png (capturas originales, pequeñas).
 Salida:  public/productos/catalogo/<slug>/<color>.webp (cuadrada, fondo blanco puro).
 Requiere: pip install rembg onnxruntime opencv-python-headless pillow numpy ; el modelo u2net.onnx en ~/.u2net/.
-Uso: python3 -I scripts/fotos/preparar-fiches.py [--vista DIR]
+Uso: python3 -I scripts/fotos/preparar-fiches.py [--vista DIR] [--solo TEXTO]
 """
 import sys
 from pathlib import Path
@@ -65,7 +65,10 @@ def preparar(ruta: Path, sesion):
 def principal():
     vista = sys.argv[sys.argv.index('--vista') + 1] if '--vista' in sys.argv else None
     sesion = new_session('u2net')
+    solo = sys.argv[sys.argv.index('--solo') + 1] if '--solo' in sys.argv else ''
     for ruta in sorted(ORIGEN.glob('*__*.png')):
+        if solo not in ruta.stem:
+            continue
         slug, color = ruta.stem.split('__')
         img = preparar(ruta, sesion)
         if vista:
