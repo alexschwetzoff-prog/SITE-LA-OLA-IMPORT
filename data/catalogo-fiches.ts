@@ -1,7 +1,7 @@
 // Produits ajoutés à partir de fiches techniques (veste softshell, mug à mousqueton, sacoche, porte-documents, carnet,
 // sacs à dos). Fichier écrit à la main. Données publiques : aucun prix, aucune référence ni nom de fournisseur (les
 // prix vivent dans la table `precios` de Supabase). Photos : scripts/fotos/preparar-fiches.py (fond blanc).
-// `posiciones` : zones de marquage des fiches (en cm) ; vide = zone à définir. Les textes de `detalles` viennent des fiches.
+// `posiciones` : zones de marquage des fiches (en cm) ; vide = zone à définir. Pas de `detalles` : la fiche reste courte (composition, tailles, couleurs).
 import type { Producto } from './catalogo';
 
 const RUTA = '/productos/catalogo';
@@ -16,18 +16,15 @@ export const FICHES_PRODUCTOS: Producto[] = [
     gramaje: 300,
     tallas: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
     tallasInfantiles: ['4', '8', '12', '16'],
-    detalles: [
-      'Déperlante et coupe-vent',
-      'Fermeture à glissière sur le devant, inversée et contrastée',
-      'Deux poches latérales et une poche poitrine zippées',
-      'Protège-menton dans le même tissu',
-      'Ajusteurs latéraux intérieurs (tailles adultes)',
-      'Disponible aussi en tailles enfant',
-      'Marquage : transfert ou manipulé. Tissu technique : l’encre doit être protégée contre la migration.',
-    ],
     destacado: false,
     etiquetas: ['tecnica'],
-    posiciones: [],
+    posiciones: [
+      { posicion: 'corazon', maxCm: [8, 8] },
+      { posicion: 'centro_pecho', maxCm: [8, 8] },
+      { posicion: 'frontal_a4', maxCm: [21, 29.7] },
+      { posicion: 'espalda_a4', maxCm: [21, 29.7] },
+      { posicion: 'espalda_a3', maxCm: [29.7, 42] },
+    ],
     visor: 'ninguno',
     personalizable: true,
     colores: [
@@ -45,12 +42,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     tipo: 'Mug en acier inoxydable avec mousqueton',
     material: 'Acier inoxydable 304 recyclé, mousqueton en aluminium recyclé',
     medidas: '300 ml',
-    detalles: [
-      'Double paroi, finition mate',
-      'Présentation en boîte éco-conception',
-      'Ne passe ni au micro-ondes ni au lave-vaisselle : lavage à la main',
-      'Marquage : sérigraphie 1 couleur ou laser (zone 160 × 55 mm) ; laser ou tampographie (zone 25 × 55 mm)',
-    ],
     destacado: false,
     etiquetas: ['eco'],
     posiciones: [{ posicion: 'zona_marcaje', maxCm: [16, 5.5] }],
@@ -73,12 +64,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     tipo: 'Sacoche pour ordinateur portable',
     material: 'Polyester recyclé RPET 600D, design chiné',
     medidas: '37 × 28 × 5 cm',
-    detalles: [
-      'Rembourrée, deux compartiments avec fermeture éclair imperméable',
-      'Poignées assorties et bandoulière réglable',
-      'Sangle de valise incluse',
-      'Marquage : sérigraphie 1 couleur ou transfert (zone 190 × 120 mm)',
-    ],
     destacado: false,
     etiquetas: ['eco'],
     posiciones: [{ posicion: 'zona_marcaje', maxCm: [19, 12] }],
@@ -99,11 +84,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     tipo: 'Porte-documents en feutre recyclé',
     material: 'Feutre recyclé',
     medidas: '37 × 28 cm',
-    detalles: [
-      'Grand compartiment zippé : dossiers, papiers ou petite tablette',
-      'Feutre recyclé résistant aux chocs et aux rayures',
-      'Marquage : sérigraphie 1 couleur, transfert ou broderie (zone 250 × 120 mm ; broderie 100 × 100 mm)',
-    ],
     destacado: false,
     etiquetas: ['eco'],
     posiciones: [{ posicion: 'zona_marcaje', maxCm: [25, 12] }],
@@ -120,11 +100,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     tipo: 'Carnet A5 couverture bambou',
     material: 'Couverture rigide en bambou',
     medidas: '15 × 21 × 1,5 cm',
-    detalles: [
-      '80 pages simples et signet',
-      'Couverture rigide avec fonction de support',
-      'Marquage : sérigraphie 1 couleur (zone 40 × 160 mm centrée, ou 110 × 160 mm sur la couverture)',
-    ],
     destacado: false,
     etiquetas: ['eco'],
     posiciones: [{ posicion: 'zona_marcaje', maxCm: [11, 16] }],
@@ -139,7 +114,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     nombre: 'Bloc-notes à notes repositionnables',
     categoria: 'goodies',
     tipo: 'Bloc-notes à spirale avec notes repositionnables et stylo',
-    detalles: ['Zone de marquage à définir : demandez-nous conseil'],
     destacado: false,
     etiquetas: ['eco'],
     posiciones: [],
@@ -154,7 +128,6 @@ export const FICHES_PRODUCTOS: Producto[] = [
     nombre: 'Sac à dos urbain',
     categoria: 'bolsas',
     tipo: 'Sac à dos avec poches latérales et poche zippée',
-    detalles: ['Zone de marquage à définir : demandez-nous conseil'],
     destacado: false,
     etiquetas: [],
     posiciones: [],
@@ -176,21 +149,19 @@ export const FICHES_PRODUCTOS: Producto[] = [
     nombre: 'Ulan',
     categoria: 'sudaderas',
     tipo: 'Sweat zippé unisexe',
-    material: '50 % coton / 50 % polyester, molleton gratté (gris chiné : 55 % coton / 40 % polyester / 5 % viscose)',
+    material: '50 % coton / 50 % polyester',
     gramaje: 280,
     tallas: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
     tallasInfantiles: ['3/4', '5/6', '7/8', '9/10', '11/12'],
-    detalles: [
-      'Molleton gratté, fermeture à glissière frontale ton sur ton et col montant',
-      'Deux poches latérales avec bordure dans le même tissu',
-      'Poignets et ceinture en bord-côte 2x1 avec élasthanne',
-      'Bande de propreté dans le même tissu, étiquette détachable',
-      'Disponible aussi en tailles enfant',
-      'Marquage : transfert ou manipulé',
-    ],
     destacado: false,
     etiquetas: [],
-    posiciones: [],
+    posiciones: [
+      { posicion: 'corazon', maxCm: [8, 8] },
+      { posicion: 'centro_pecho', maxCm: [8, 8] },
+      { posicion: 'frontal_a4', maxCm: [21, 29.7] },
+      { posicion: 'espalda_a4', maxCm: [21, 29.7] },
+      { posicion: 'espalda_a3', maxCm: [29.7, 42] },
+    ],
     visor: 'ninguno',
     personalizable: true,
     colores: [
