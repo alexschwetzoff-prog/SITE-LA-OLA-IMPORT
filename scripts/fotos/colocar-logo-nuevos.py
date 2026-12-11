@@ -38,6 +38,7 @@ ESPECIFICACION = {
     'gilet-securite': {'*': [L, 0.66, 0.33, 0.11, 0]},
     'polo-haute-visibilite': {'*': [L, 0.41, 0.35, 0.10, 0]},
     'sac-a-dos-poches': {'*': [L, 0.50, 0.37, 0.18, 0]},
+    'bermuda-haute-visibilite': {'*': [L, 0.72, 0.32, 0.12, 0]},
     'ulan': {'*': [L, 0.64, 0.31, 0.12, 0]},
     'nasik': {'*': [L, 0.64, 0.56, 0.20, 0]},
     'kalmar': {'*': [L, 0.50, 0.62, 0.26, 0]},

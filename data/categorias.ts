@@ -5,7 +5,7 @@ import type { Categoria, Etiqueta } from './catalogo';
 
 export const CATEGORIAS: { id: Categoria; nombre: string }[] = [
   { id: 'camisetas-polos', nombre: 'T-shirts et polos' },
-  { id: 'sudaderas', nombre: 'Sweats et vestes' },
+  { id: 'sudaderas', nombre: 'Sweats, vestes et bermudas' },
   { id: 'gorras', nombre: 'Casquettes' },
   { id: 'bolsas', nombre: 'Sacs' },
   { id: 'goodies', nombre: 'Goodies' },
