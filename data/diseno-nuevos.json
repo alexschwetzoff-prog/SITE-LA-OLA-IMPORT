@@ -132,6 +132,24 @@
    0
   ]
  },
+ "gilet-softshell": {
+  "*": [
+   "tu-logo-aqui",
+   0.61,
+   0.36,
+   0.1,
+   0
+  ]
+ },
+ "parka-haute-visibilite": {
+  "*": [
+   "tu-logo-aqui",
+   0.6,
+   0.72,
+   0.14,
+   0
+  ]
+ },
  "ulan": {
   "*": [
    "tu-logo-aqui",
