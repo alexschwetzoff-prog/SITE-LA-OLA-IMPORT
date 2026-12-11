@@ -31,6 +31,13 @@ ESPECIFICACION = {
     'sacs-caisse-cordon': {'*': [L, 0.50, 0.60, 0.34, 0]},
     # 2ª tanda: solo los objetos cuya foto tiene una zona lisa. Los demás (sacs, thermos, coffrets, carnets...) ya muestran
     # un motivo impreso de ejemplo en la foto: poner encima « votre logo ici » quedaría mal.
+    # Productos de las fichas técnicas (softshell, mug, sacoche, porte-documents, carnet, bloc-notes, sac à dos)
+    'antartida': {'*': [L, 0.36, 0.33, 0.11, 0]},
+    'nasik': {'*': [L, 0.64, 0.56, 0.20, 0]},
+    'kalmar': {'*': [L, 0.50, 0.62, 0.26, 0]},
+    'sona': {'*': [L, 0.50, 0.70, 0.30, 0]},
+    'ledo': {'*': [L, 0.42, 0.52, 0.20, 0]},
+    'sac-a-dos-urbain': {'*': [L, 0.50, 0.40, 0.20, 0]},
 }
 
 def principal():
