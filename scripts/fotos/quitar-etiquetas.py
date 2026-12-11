@@ -36,13 +36,19 @@ def caja_etiqueta(im):
     return None if mejor is None else tuple(int(v) for v in st[mejor, :4])
 
 
-def limpiar(im):
-    caja = caja_etiqueta(im)
+def limpiar(im, slug=''):
+    if slug.startswith('blouson'):
+        return None  # sin etiqueta visible
+    if slug.startswith('sac-a-dos-poches'):
+        h, w = im.shape[:2]  # marca vertical impresa en el lateral derecho, abajo
+        caja = (int(0.725 * w), int(0.70 * h), int(0.05 * w), int(0.09 * h))
+    else:
+        caja = caja_etiqueta(im)
     if caja is None:
         return None
     x, y, bw, bh = caja
     mascara = np.zeros(im.shape[:2], np.uint8)
-    mascara[max(0, y - 5):y + bh + 6, max(0, x - 5):x + bw + 14] = 255  # margen; +14 a la derecha: lengüeta negra
+    mascara[max(0, y - 5):y + bh + 6, max(0, x - 5):x + bw + 20] = 255  # margen; +20 a la derecha: lengüeta negra
     rell = cv2.inpaint(im, mascara, 6, cv2.INPAINT_TELEA)
     # grano parecido al del forro, para que el parche no quede liso
     anillo = cv2.dilate(mascara, np.ones((25, 25), np.uint8)) - mascara
@@ -59,9 +65,9 @@ if __name__ == '__main__':
         if solo not in ruta.stem:
             continue
         im = cv2.imread(str(ruta))
-        sal = limpiar(im)
+        sal = limpiar(im, ruta.stem.split('__')[0])
         if sal is None:
-            print('SIN ETIQUETA', ruta.name)
+            print('sin etiqueta', ruta.name)
             sal = im
         cv2.imwrite(str(SALIDA / ruta.name), sal)
         print('ok', ruta.name)
